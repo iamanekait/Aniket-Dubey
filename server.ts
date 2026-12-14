@@ -24,7 +24,7 @@ app.use((req: Request, res: Response, next: NextFunction) => {
     res.setHeader("X-Frame-Options", "DENY");
     res.setHeader(
       "Content-Security-Policy",
-      "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; style-src-elem 'self' https://fonts.googleapis.com 'unsafe-inline'; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://xd92d5z735f07l9p.public.blob.vercel-storage.com data: blob:; media-src 'self' https://xd92d5z735f07l9p.public.blob.vercel-storage.com; connect-src 'self' https://aniketdubey.com https://www.aniketdubey.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+      "default-src 'self'; script-src 'self' 'sha256-WFRMLsMGdvJeEZAYZrUympeBpc2cT0AELK1vPulFTTM=' https://www.googletagmanager.com; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; style-src-elem 'self' https://fonts.googleapis.com 'unsafe-inline'; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://xd92d5z735f07l9p.public.blob.vercel-storage.com https://www.googletagmanager.com https://www.google-analytics.com data: blob:; media-src 'self' https://xd92d5z735f07l9p.public.blob.vercel-storage.com; connect-src 'self' https://aniketdubey.com https://www.aniketdubey.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
     );
   }
   next();
