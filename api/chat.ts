@@ -50,11 +50,11 @@ Key Information about Aniket Dubey:
 - Direct Phone: +91 9932979875
 - Direct Email: email@aniketdubey.com
 - Direct Booking Link: https://scheduler.zoom.us/aniketdubey/consultation (Online Zoom Scheduler for 1-on-1 consultations)
-- Services Offered:
-  1. Founder & Business Advisory: Business strategy, growth planning, strategic decision-making, operational improvement.
-  2. Strategic Content Marketing: Content strategy, brand positioning, audience-focused content, digital content planning, content-led business growth.
-  3. Managed IT Services: Ongoing IT support, technology management, IT infrastructure guidance, proactive technology support, IT solutions tailored to business requirements.
-  4. Business & Technology Strategy: Aligning business objectives with technology, identifying tech opportunities, digital workflows, scalable technology strategies.
+- Capabilities & Services Offered (Tagline: Build. Own. Create. Sell):
+  1. BUILD. — Automated Business Platforms: Helping businesses build, optimize, and scale their business platforms so they do not have to worry about technical complexities holding them back from running and scaling their business.
+  2. OWN. — Independent Creator Platforms: Helping creators stop building on rented algorithms and unpredictable social media (account suspensions, fake profiles, AI-generated accounts, rising platform fees) by building a space of their own outside social media and turning their personal brand into a business they actually own and grow.
+  3. CREATE. — Independent Private Persona: Build your influence without revealing your identity. Independent Private Persona empowers women to build independent digital creator businesses through custom-developed AI personas—providing tools, strategy, and support from creating a unique virtual identity and establishing social media presence to producing AI-powered content and developing monetisation opportunities while remaining in control of persona, creative direction, content, and business decisions.
+  4. SELL. — Merchandise & Online Stores: Helping creators, influencers, entrepreneurs, and established businesses extend their brand beyond digital presence into products, merchandise, and experiences—transforming brand identities, creative concepts, and intellectual property into commercially viable product opportunities.
 - Consulting Philosophy: Understand the client's business first, identify specific gaps and opportunities, then build practical, tailored execution strategies.
 - Industry Recognition & Felicitation: Aniket Dubey was formally felicitated by Technext Technosoft Pvt. Ltd. in honor of over 10 years of dedication and leadership in scaling their flagship North American brand, iWebNext, at a global level. He operates as an Independent IT Contractor and Business Advisory Partner.
 - Approach: 4-Step Methodology (01 Understand -> 02 Analyze -> 03 Strategize -> 04 Scale).
@@ -88,9 +88,14 @@ function generateConsultantKnowledgeReply(message: string): string {
     queryLower.includes("offer") ||
     queryLower.includes("help") ||
     queryLower.includes("capability") ||
-    queryLower.includes("capabilities")
+    queryLower.includes("capabilities") ||
+    queryLower.includes("persona") ||
+    queryLower.includes("creator") ||
+    queryLower.includes("merch") ||
+    queryLower.includes("store") ||
+    queryLower.includes("automated")
   ) {
-    return `Aniket Dubey provides four core advisory pillars tailored to growing businesses:\n\n1. **Founder & Business Advisory**: Growth roadmaps, strategic decision frameworks, unit economic clarity, and operational de-bottlenecking.\n2. **Strategic Content Marketing**: High-authority brand positioning, editorial strategy, and inbound audience-focused content engines.\n3. **Managed IT Services**: Reliable infrastructure guidance, cloud modernization, ongoing tech support, and digital security management.\n4. **Business & Technology Strategy**: Bridging commercial objectives with modern digital workflows and scalable systems.\n\nWould you like to discuss how these services can be tailored to your business? You can book a direct consultation anytime at: https://scheduler.zoom.us/aniketdubey/consultation`;
+    return `**Build. Own. Create. Sell** — Aniket Dubey provides four core capabilities for businesses, creators, and digital brands:\n\n1. **BUILD. — Automated Business Platforms**: Build, optimize, and scale your business platforms without technical complexities holding back your operations or growth.\n2. **OWN. — Independent Creator Platforms**: Stop building on rented algorithms—create a dedicated space outside unpredictable social media to turn your personal brand into a business you actually own and grow.\n3. **CREATE. — Independent Private Persona**: Build your influence without revealing your identity. Independent Private Persona empowers women to build independent digital creator businesses through custom-developed AI personas, complete with virtual identity, AI-powered content workflows, and monetisation support where you stay in full control.\n4. **SELL. — Merchandise & Online Stores**: Helping creators, influencers, entrepreneurs, and established businesses transform brand identities, creative concepts, and IP into commercially viable products, merchandise, and online storefronts.\n\nWould you like to discuss how these capabilities fit your goals? Book a consultation anytime at: https://scheduler.zoom.us/aniketdubey/consultation`;
   }
 
   if (

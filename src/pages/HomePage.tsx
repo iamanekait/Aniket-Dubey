@@ -29,10 +29,11 @@ export const HomePage: React.FC = () => {
   const [selectedCaseStudyModal, setSelectedCaseStudyModal] = useState<PortfolioProject | null>(null);
 
   const galleryCategories = [
-    'All',
-    'Business Consulting',
-    'Content Marketing',
-    'Managed IT',
+    { label: 'All', value: 'All' },
+    { label: 'BUILD.', value: 'Automated Business Platforms' },
+    { label: 'OWN.', value: 'Independent Creator Platforms' },
+    { label: 'CREATE.', value: 'Independent Private Persona' },
+    { label: 'SELL.', value: 'Merchandise & Online Stores' },
   ];
 
   const filteredProjects =
@@ -160,7 +161,7 @@ export const HomePage: React.FC = () => {
                 Case Studies & Practice Highlights.
               </h2>
               <p className="text-xs sm:text-sm text-[#A6A6A6] mt-2 max-w-xl">
-                Explore real-world advisory engagements spanning founder coaching, operational restructuring, content engines, and enterprise IT migrations.
+                Build. Own. Create. Sell — Explore how we solve operational, creator, privacy-first AI persona, and brand commerce challenges.
               </p>
             </div>
 
@@ -168,15 +169,15 @@ export const HomePage: React.FC = () => {
             <div className="flex flex-wrap gap-2">
               {galleryCategories.map((cat) => (
                 <button
-                  key={cat}
-                  onClick={() => setSelectedGalleryCategory(cat)}
+                  key={cat.value}
+                  onClick={() => setSelectedGalleryCategory(cat.value)}
                   className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer min-h-[36px] ${
-                    selectedGalleryCategory === cat
+                    selectedGalleryCategory === cat.value
                       ? 'bg-[#D15301] text-white shadow-md shadow-[#D15301]/25 font-bold'
                       : 'bg-[#121212] text-[#A6A6A6] hover:text-white border border-[#292929] hover:border-[#D15301]/40'
                   }`}
                 >
-                  {cat}
+                  {cat.label}
                 </button>
               ))}
             </div>
@@ -197,29 +198,46 @@ export const HomePage: React.FC = () => {
                       {project.tag}
                     </span>
                     <span className="text-[11px] text-[#A6A6A6] font-medium">
-                      {project.category}
+                      {project.clientType}
                     </span>
                   </div>
 
-                  <h3 className="text-base sm:text-xl font-bold text-[#F5F2ED] mb-2 group-hover:text-[#D15301] transition-colors leading-snug">
+                  <h3 className="text-base sm:text-xl font-bold text-[#F5F2ED] mb-1.5 group-hover:text-[#D15301] transition-colors leading-snug">
                     {project.title}
                   </h3>
 
-                  <p className="text-xs font-medium text-[#A6A6A6] mb-3 flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#D15301]" />
-                    <span>Client: {project.clientType}</span>
+                  <p className="text-xs sm:text-sm font-semibold text-[#D15301] mb-3 leading-snug">
+                    {project.subtitle}
                   </p>
 
-                  <p className="text-xs sm:text-sm text-[#F5F2ED]/90 leading-relaxed mb-4">
+                  <p className="text-xs sm:text-sm text-[#F5F2ED]/85 leading-relaxed mb-4 whitespace-pre-line line-clamp-4">
                     {project.solution}
                   </p>
 
-                  {/* Key outcomes bullets */}
-                  <div className="space-y-2 pt-3 border-t border-[#292929] mb-5">
-                    {project.keyOutcomes.slice(0, 3).map((outcome, idx) => (
+                  {/* Outcome highlight */}
+                  <div className="p-3.5 rounded-xl bg-[#080808] border border-[#292929] mb-4">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#D15301] block mb-1">
+                      The Outcome
+                    </span>
+                    <p className="text-xs text-[#F5F2ED]/90 leading-relaxed">
+                      {project.outcomeSummary}
+                    </p>
+                    {project.closingStatement && (
+                      <p className="text-xs font-bold text-[#D15301] mt-1.5">
+                        {project.closingStatement}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Pain Points preview bullets */}
+                  <div className="space-y-1.5 pt-3 border-t border-[#292929] mb-5">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#A6A6A6] block mb-1">
+                      Key Pain Points Addressed
+                    </span>
+                    {project.painPoints.slice(0, 3).map((point, idx) => (
                       <div key={idx} className="flex items-start gap-2 text-xs text-[#A6A6A6]">
                         <CheckCircle2 className="w-3.5 h-3.5 text-[#D15301] shrink-0 mt-0.5" />
-                        <span className="leading-snug text-[#F5F2ED]/80">{outcome}</span>
+                        <span className="leading-snug text-[#F5F2ED]/80">{point}</span>
                       </div>
                     ))}
                   </div>
@@ -230,7 +248,7 @@ export const HomePage: React.FC = () => {
                     onClick={() => setSelectedCaseStudyModal(project)}
                     className="inline-flex items-center justify-between w-full text-xs font-semibold text-[#F5F2ED] hover:text-[#D15301] transition-colors py-1 cursor-pointer"
                   >
-                    <span>View Case Study Blueprint & Metrics</span>
+                    <span>View Full Case Study Breakdown</span>
                     <ChevronRight className="w-4 h-4 text-[#D15301]" />
                   </button>
                   <Link
@@ -280,13 +298,15 @@ export const HomePage: React.FC = () => {
                         {selectedCaseStudyModal.tag}
                       </span>
                       <span className="text-xs text-[#A6A6A6] font-medium">
-                        {selectedCaseStudyModal.category}
+                        {selectedCaseStudyModal.clientType}
                       </span>
                     </div>
                     <h3 className="text-xl sm:text-2xl font-bold text-[#F5F2ED] leading-snug">
                       {selectedCaseStudyModal.title}
                     </h3>
-                    <p className="text-xs text-[#A6A6A6] mt-1">Client: {selectedCaseStudyModal.clientType}</p>
+                    <p className="text-xs sm:text-sm font-semibold text-[#D15301] mt-1">
+                      {selectedCaseStudyModal.subtitle}
+                    </p>
                   </div>
                   <button
                     onClick={() => setSelectedCaseStudyModal(null)}
@@ -298,49 +318,65 @@ export const HomePage: React.FC = () => {
                 </div>
 
                 {/* Content */}
-                <div className="space-y-4 text-xs sm:text-sm">
+                <div className="space-y-5 text-xs sm:text-sm">
                   <div>
-                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#D15301] mb-1">
-                      Business Context
+                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#D15301] mb-1.5">
+                      The Challenge
                     </h4>
-                    <p className="text-[#A6A6A6] leading-relaxed">
-                      {selectedCaseStudyModal.context}
-                    </p>
-                  </div>
-                  <div>
-                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#D15301] mb-1">
-                      The Operational Challenge
-                    </h4>
-                    <p className="text-[#A6A6A6] leading-relaxed">
+                    <p className="text-[#A6A6A6] leading-relaxed whitespace-pre-line">
                       {selectedCaseStudyModal.challenge}
-                    </p>
-                  </div>
-                  <div>
-                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#D15301] mb-1">
-                      Strategic Advisory Solution
-                    </h4>
-                    <p className="text-[#F5F2ED]/90 leading-relaxed">
-                      {selectedCaseStudyModal.solution}
                     </p>
                   </div>
 
                   <div>
                     <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#D15301] mb-2">
-                      Key Outcomes & Results
+                      The Pain Points
                     </h4>
                     <div className="space-y-2">
-                      {selectedCaseStudyModal.keyOutcomes.map((outcome, idx) => (
-                        <div key={idx} className="flex items-start gap-2 text-[#F5F2ED]/90">
+                      {selectedCaseStudyModal.painPoints.map((point, idx) => (
+                        <div key={idx} className="flex items-start gap-2 text-[#F5F2ED]/85">
                           <CheckCircle2 className="w-4 h-4 text-[#D15301] shrink-0 mt-0.5" />
-                          <span>{outcome}</span>
+                          <span>{point}</span>
                         </div>
                       ))}
                     </div>
                   </div>
 
+                  <div className="p-4 rounded-xl bg-[#121212] border border-[#292929]">
+                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#D15301] mb-1.5">
+                      The Opportunity
+                    </h4>
+                    <p className="text-[#F5F2ED]/90 leading-relaxed">
+                      {selectedCaseStudyModal.opportunity}
+                    </p>
+                  </div>
+
+                  <div>
+                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#D15301] mb-1.5">
+                      How We Help
+                    </h4>
+                    <p className="text-[#F5F2ED]/90 leading-relaxed whitespace-pre-line">
+                      {selectedCaseStudyModal.solution}
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-xl bg-[#D15301]/10 border border-[#D15301]/30">
+                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#D15301] mb-1.5">
+                      The Outcome
+                    </h4>
+                    <p className="text-[#F5F2ED] leading-relaxed">
+                      {selectedCaseStudyModal.outcomeSummary}
+                    </p>
+                    {selectedCaseStudyModal.closingStatement && (
+                      <p className="text-sm font-extrabold text-[#D15301] mt-2">
+                        {selectedCaseStudyModal.closingStatement}
+                      </p>
+                    )}
+                  </div>
+
                   <div>
                     <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#D15301] mb-2">
-                      Advisory Frameworks & Tooling Applied
+                      Core Focus Areas
                     </h4>
                     <div className="flex flex-wrap gap-2">
                       {selectedCaseStudyModal.toolsAndFrameworks.map((tool, idx) => (
@@ -385,7 +421,7 @@ export const HomePage: React.FC = () => {
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>
               <span className="text-xs font-bold uppercase tracking-wider text-[#D15301] mb-2 block">
-                Practice Areas
+                Build. Own. Create. Sell
               </span>
               <h2 className="text-2xl sm:text-4xl font-extrabold text-[#F5F2ED] tracking-tight">How I Can Support Your Business</h2>
             </div>
@@ -439,7 +475,7 @@ export const HomePage: React.FC = () => {
               Ready to untangle operational complexity?
             </h2>
             <p className="text-sm text-[#A6A6A6] mt-1">
-              Connect with Aniket for a focused discovery conversation regarding your business growth, content strategy, or IT requirements.
+              Connect with Aniket for a focused discovery conversation regarding Automated Business Platforms, Independent Creator Platforms, Independent Private Persona, or Merchandise &amp; Online Stores.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full sm:w-auto">
@@ -447,7 +483,7 @@ export const HomePage: React.FC = () => {
               to="/capabilities"
               className="w-full sm:w-auto px-5 py-3.5 bg-transparent hover:bg-[#D15301] text-[#D15301] hover:text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all border border-[#D15301] text-center min-h-[44px] flex items-center justify-center shadow-md shadow-black/40"
             >
-              Explore Services
+              Explore Capabilities
             </Link>
             <a
               href={CONSULTANT_INFO.bookingUrl}

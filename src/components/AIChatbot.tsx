@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import { Bot, User, Sparkles, Loader2, X, Send, ExternalLink } from 'lucide-react';
 import { ChatMessage } from '../types';
 import { CONSULTANT_INFO } from '../data';
@@ -14,7 +15,7 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({ onOpenConsultationForm }) 
     {
       id: 'welcome',
       sender: 'assistant',
-      text: 'Hello! I am the AI Strategy Assistant for Aniket Dubey. How can I assist with your business consulting, content marketing, or managed IT inquiries today?',
+      text: 'Hello! I am the AI Strategy Assistant for Aniket Dubey (Build. Own. Create. Sell). How can I assist with Automated Business Platforms, Independent Creator Platforms, Independent Private Persona, or Merchandise & Online Stores today?',
       timestamp: 'Just now',
     },
   ]);
@@ -83,7 +84,7 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({ onOpenConsultationForm }) 
         {
           id: `assistant-err-${Date.now()}`,
           sender: 'assistant',
-          text: `Aniket Dubey provides strategic consulting, content marketing, and managed IT services. You can reach out directly at ${CONSULTANT_INFO.email} or call ${CONSULTANT_INFO.formattedPhone}.`,
+          text: `Aniket Dubey provides Automated Business Platforms, Independent Creator Platforms, Independent Private Persona, and Merchandise & Online Stores. You can reach out directly at ${CONSULTANT_INFO.email} or call ${CONSULTANT_INFO.formattedPhone}.`,
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         },
       ]);
@@ -355,6 +356,16 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({ onOpenConsultationForm }) 
                 <ExternalLink className="w-2.5 h-2.5" />
               </a>
             </div>
+            <p className="mt-1.5 text-[10px] text-[#A6A6A6]/80 leading-snug">
+              Avoid sharing sensitive personal or financial details.{' '}
+              <Link
+                to="/privacy-policy"
+                onClick={() => setIsOpen(false)}
+                className="text-[#D15301] hover:underline"
+              >
+                Privacy Policy
+              </Link>
+            </p>
           </div>
         </div>
       )}

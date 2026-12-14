@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   MapPin,
   Phone,
@@ -559,10 +560,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ formData, setFor
                       <option value="General Strategic Consulting">General Strategic Consulting / Exploratory</option>
                       {SERVICES.map((s) => (
                         <option key={s.id} value={s.title}>
-                          {s.title} ({s.subtitle})
+                          {s.tag} — {s.title} ({s.subtitle})
                         </option>
                       ))}
-                      <option value="Integrated Business + IT Advisory">Integrated Business Strategy + Managed IT</option>
+                      <option value="Integrated Business + Platform Advisory">Integrated Business + Platform Advisory</option>
                     </select>
                   </div>
 
@@ -617,8 +618,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ formData, setFor
                         <span>Prefer direct email? Click here</span>
                       </a>
                     </div>
-                    <p className="text-[11px] text-[#A6A6A6]/60 text-center mt-2">
-                      Strict confidentiality assured. Information is never shared with third parties.
+                    <p className="text-[11px] text-[#A6A6A6] text-center leading-relaxed mt-3">
+                      Your information will be used to review and respond to your enquiry. For details about how your personal information is collected, processed and protected, please read our{' '}
+                      <Link
+                        to="/privacy-policy"
+                        className="text-[#D15301] hover:text-[#B94700] underline underline-offset-2 font-semibold"
+                      >
+                        Privacy Policy
+                      </Link>
+                      . Submitting an enquiry does not subscribe you to marketing lists.
                     </p>
                   </div>
                 </form>

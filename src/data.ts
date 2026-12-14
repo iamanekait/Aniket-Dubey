@@ -62,81 +62,83 @@ export const FOUNDER_FIRST_ADVANTAGES = [
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: "business-consulting",
-    title: "Founder & Business Advisory",
-    subtitle: "Strategic Direction, Operational Flow & Scalable Growth",
-    description: "Founder-first business guidance designed to help entrepreneurs untangle operational chaos, clarify business models, and execute high-impact growth roadmaps.",
-    tag: "Core Strategic Pillar",
+    id: "automated-business-platforms",
+    title: "Automated Business Platforms",
+    subtitle: "Build, Optimize & Scale Without Technical Complexity",
+    description:
+      "I help businesses build, optimize and scale their business platforms so that they don't have to worry about technical complexities holding them back from running and scaling their business.",
+    tag: "BUILD.",
     features: [
-      "Founder executive advisory",
-      "Operational bottleneck removal",
-      "90-day growth sprint planning",
-      "Managerial governance & KPI cadences"
+      "Business platform architecture & build",
+      "Performance & workflow optimization",
+      "Scalable technical infrastructure",
+      "Hands-off technical complexity management"
     ],
     benefits: [
-      "Objective audit of revenue bottlenecks and operational leakage",
-      "Pragmatic roadmap prioritizing high-leverage commercial initiatives",
-      "Streamlined workflows to free up founder bandwidth and overhead",
-      "Strategic accountability tailored directly to founder priorities"
+      "Build, optimize, and scale business platforms without technical bottlenecks slowing you down",
+      "Eliminate operational friction between your team and underlying software systems",
+      "Focus on running and growing your business while technical complexity is handled cleanly",
+      "Future-proof platform architecture aligned with long-term commercial growth"
     ]
   },
   {
-    id: "content-marketing",
-    title: "Strategic Content Marketing",
-    subtitle: "Audience-Focused Authority & Organic Lead Generation",
-    description: "Structured content positioning that turns your company's subject matter expertise into consistent, trust-driven business inquiries and customer loyalty.",
-    tag: "Market Positioning",
+    id: "independent-creator-platforms",
+    title: "Independent Creator Platforms",
+    subtitle: "Stop Building on Rented Algorithms",
+    description:
+      "Stop building on rented algorithms. With social media being unpredictable these days, from account suspensions and fake profiles to AI-generated accounts and rising platform fees, it's becoming important for creators to have a space of their own outside social media. I help creators turn their personal brand into a business they actually own and grow, without having to rely entirely on social media or its changing policies.",
+    tag: "OWN.",
     features: [
-      "Founder-led content strategy",
-      "Brand authority positioning",
-      "Inbound consultation funnels",
-      "Audience persona architecture",
-      "Sustainable editorial workflows"
+      "Owned digital spaces outside social media",
+      "Protection from algorithm & policy shifts",
+      "Direct audience & brand ownership",
+      "Personal brand-to-business architecture"
     ],
     benefits: [
-      "Position your brand as an undeniable market authority",
-      "Attract qualified decision-makers through value-driven messaging",
-      "Systematic editorial workflows that scale with your team",
-      "Content assets designed directly for long-term customer acquisition"
+      "Stop relying entirely on unpredictable social algorithms, changing policies, or rising platform fees",
+      "Protect your presence against account suspensions, fake profiles, and AI-generated noise",
+      "Own a dedicated space outside social media where you directly nurture your audience",
+      "Turn your personal brand into a real, independent business you own and grow"
     ]
   },
   {
-    id: "managed-it",
-    title: "Managed IT Services",
-    subtitle: "Reliable Infrastructure & Proactive Technology Management",
-    description: "Dedicated technology oversight and proactive support tailored to your business needs, ensuring stability, cybersecurity, and zero downtime as you expand.",
-    tag: "Technology Infrastructure",
+    id: "independent-private-persona",
+    title: "Independent Private Persona",
+    subtitle: "Build Your Influence Without Revealing Your Identity",
+    description:
+      "Build your influence without revealing your identity. Independent Private Persona empowers women to build independent digital creator businesses through custom-developed AI personas. From creating a unique virtual identity and establishing social media presence to producing AI-powered content and developing monetisation opportunities, we provide the tools, strategy and support to help women become independent digital creators. You remain in control of your persona, creative direction, content and business decisions. Your real-world identity doesn't have to become your public identity. Your persona. Your business. Your rules.",
+    tag: "CREATE.",
     features: [
-      "Proactive 24/7 IT oversight",
-      "Automated disaster recovery backups",
-      "Cloud infrastructure management",
-      "Fast-response technical support",
-      "Cybersecurity baseline enforcement"
+      "Custom-developed AI persona creation",
+      "Virtual identity & social presence setup",
+      "AI-powered content production workflows",
+      "Monetisation strategy & creator autonomy"
     ],
     benefits: [
-      "Prevent costly outages with continuous monitoring and proactive maintenance",
-      "Safe, structured cloud migrations and system backups",
-      "Cost-efficient vendor and software stack management",
-      "Peace of mind knowing your IT backbone is secured and professionally managed"
+      "Empower women to build independent digital creator businesses while protecting real-world privacy",
+      "Complete end-to-end tools, strategy, and support from virtual identity to monetisation",
+      "Retain full control of your persona, creative direction, content, and business decisions",
+      "Your persona, your business, your rules — without making your private identity public"
     ]
   },
   {
-    id: "business-tech-strategy",
-    title: "Business & Technology Strategy",
-    subtitle: "Harmonizing Business Objectives with Modern Technology",
-    description: "Bridging the gap between executive business goals and technical execution to eliminate digital waste, optimize modern tools, and drive scalable efficiency.",
-    tag: "Digital Modernization",
+    id: "merchandise-online-stores",
+    title: "Merchandise & Online Stores",
+    subtitle: "Helping Creators, Influencers, Entrepreneurs & Established Businesses",
+    description:
+      "Helping creators, influencers, entrepreneurs and established businesses. A strong brand can extend beyond its digital presence. It can become a collection of products, merchandise and experiences that people connect with. We help individuals and businesses transform brand identities, creative concepts and intellectual property into commercially viable product opportunities.",
+    tag: "SELL.",
     features: [
-      "Align business objectives with technology",
-      "SaaS stack & subscription audit",
-      "Digital workflow automation",
-      "Future-proof architecture planning"
+      "Brand-to-product & IP commercialization",
+      "Custom online store development",
+      "Curated merchandise & product collections",
+      "Scalable e-commerce conversion systems"
     ],
     benefits: [
-      "Eliminate software redundancies and reduce recurring SaaS overhead",
-      "Select and integrate tools that actually support your revenue pipeline",
-      "Automate repetitive operational tasks to free up key personnel",
-      "Future-proof technical architecture for multi-year expansion"
+      "Extend your brand beyond digital content into tangible products, merchandise, and experiences",
+      "Transform brand identities, creative concepts, and IP into commercially viable product lines",
+      "Tailored storefronts built for creators, influencers, entrepreneurs, and established businesses",
+      "Create lasting audience connection and diversified revenue outside ad-driven platforms"
     ]
   }
 ];
@@ -284,84 +286,154 @@ export const PERSONAL_MANIFESTO = [
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
-    id: "founder-strategic-advisory",
-    title: "Founder Mentorship & 90-Day Scaling Blueprint",
-    category: "Business Consulting",
-    clientType: "Early-Stage Venture & Tech Startup",
-    tag: "Founder Advisory",
-    context: "First-time founders with strong product capabilities struggling to transition from product development to systematic commercial scaling and capital discipline.",
-    challenge: "Lack of commercial market validation frameworks, unfocused marketing spending, and uncertainty over prioritization.",
-    solution: "Served as an executive sounding board and strategic advisor, establishing unit economic clarity, defining target customer profiles, and orchestrating a focused 90-day execution sprint.",
-    keyOutcomes: [
-      "Focused founder bandwidth on highest-leverage revenue-generating activities",
-      "Clarified go-to-market messaging and customer validation criteria",
-      "Instituted disciplined financial tracking and resource allocation protocols"
+    id: "automated-business-platforms",
+    number: "01",
+    title: "Automated Business Platforms",
+    subtitle: "Building a business that doesn't depend on manual processes.",
+    category: "Automated Business Platforms",
+    clientType: "Scaling Businesses & Operations Teams",
+    tag: "01 • BUILD.",
+    context:
+      "Imagine having a connected business ecosystem where essential operations, customer interactions and workflows work together seamlessly.",
+    challenge:
+      "A growing business often reaches a point where managing operations becomes as challenging as growing the business itself. Disconnected tools, repetitive tasks, manual coordination and inefficient workflows consume valuable time and resources.\n\nBusiness owners find themselves spending more time managing operations than focusing on customers, strategy and growth.",
+    painPoints: [
+      "Dependence on manual processes and repetitive tasks.",
+      "Multiple disconnected tools managing different business functions.",
+      "Inefficient customer enquiry and follow-up management.",
+      "Lack of visibility into business operations.",
+      "Operational complexity increasing with business growth."
     ],
-    toolsAndFrameworks: ["Unit Economics Audit", "90-Day Execution Sprint", "Founder Sounding Board"]
+    opportunity:
+      "Imagine having a connected business ecosystem where essential operations, customer interactions and workflows work together seamlessly.",
+    solution:
+      "We help businesses build integrated and automated digital platforms that simplify operations and reduce technical complexities. From streamlining workflows and connecting business systems to automating repetitive processes, we create solutions aligned with the way each business operates.",
+    outcomeSummary:
+      "A more organised, efficient and scalable business with less operational friction and more time to focus on growth.",
+    keyOutcomes: [
+      "Connected business ecosystem unifying operations, customer interactions, and workflows",
+      "Eliminated manual repetition and disconnected tool sprawl across teams",
+      "A more organised, efficient, and scalable business with less operational friction"
+    ],
+    toolsAndFrameworks: [
+      "Workflow Automation",
+      "Connected Business Systems",
+      "Enquiry & Follow-Up Pipelines",
+      "Operational Visibility"
+    ]
   },
   {
-    id: "b2b-growth-operations",
-    title: "Operational Streamlining & Commercial Growth Alignment",
-    category: "Business Consulting",
-    clientType: "Regional B2B Wholesale & Distribution Business",
-    tag: "Strategy & Operations",
-    context: "A scaling enterprise struggling with operational bottlenecks between sales, inventory coordination, and executive decision-making during regional expansion.",
-    challenge: "Leadership was consumed by day-to-day firefighting, lacking a clear 90-day roadmap and structured accountability for growth milestones.",
-    solution: "Conducted an objective operational diagnostic, restructured core workflow handoffs, formulated an executive decision framework, and established quarterly growth targets.",
-    keyOutcomes: [
-      "Eliminated daily administrative friction and redundant communication loops",
-      "Clarified managerial ownership and instituted weekly KPI reviews",
-      "Delivered a practical 12-month expansion roadmap adopted by all unit heads"
+    id: "independent-creator-platforms",
+    number: "02",
+    title: "Independent Creator Platforms",
+    subtitle: "Turn your personal brand into a business you actually own.",
+    category: "Independent Creator Platforms",
+    clientType: "Digital Creators & Personal Brands",
+    tag: "02 • OWN.",
+    context:
+      "Build a digital presence that belongs to you, where your audience can connect directly with your brand and your content can create value beyond social media.",
+    challenge:
+      "Creators spend years building their audience, reputation and influence on social media platforms they don't own or control.\n\nChanging algorithms, account suspensions, declining reach, increasing platform fees and unpredictable policies can put their entire digital presence at risk. Despite having a loyal following, many creators lack an independent platform to manage their audience, content and business opportunities.",
+    painPoints: [
+      "Complete dependence on third-party social media platforms.",
+      "Limited control over audience relationships.",
+      "Risk of losing reach or access due to changing platform policies.",
+      "Restricted monetisation opportunities.",
+      "No independent digital ecosystem for their personal brand and intellectual property."
     ],
-    toolsAndFrameworks: ["Workflow Mapping", "Executive Governance Cadence", "Growth Prioritization Matrix"]
+    opportunity:
+      "Build a digital presence that belongs to you, where your audience can connect directly with your brand and your content can create value beyond social media.",
+    solution:
+      "We help creators establish independent digital business platforms around their personal brands, content and intellectual property. From building an owned digital presence and audience engagement channels to developing content ecosystems and monetisation opportunities, we help creators move beyond platform dependency.",
+    outcomeSummary:
+      "An independent creator business with greater ownership, control and flexibility to build long-term value beyond social media.",
+    keyOutcomes: [
+      "Direct audience connection and ownership outside third-party social algorithms",
+      "Protected personal brand, content ecosystem, and intellectual property",
+      "Greater ownership, control, and flexibility for long-term monetisation"
+    ],
+    toolsAndFrameworks: [
+      "Owned Creator Platform",
+      "Direct Audience Channels",
+      "Content Ecosystem",
+      "Independent Monetisation"
+    ]
   },
   {
-    id: "content-authority-funnel",
-    title: "Thought Leadership & Strategic Content Marketing Engine",
-    category: "Content Marketing",
-    clientType: "Professional Consulting & Advisory Practice",
-    tag: "Brand Authority & Inbound",
-    context: "An established professional practice relying purely on word-of-mouth with zero structured digital presence or inbound client acquisition system.",
-    challenge: "High subject-matter expertise was trapped internally, leaving prospective clients unable to discover or validate their specialized knowledge.",
-    solution: "Engineered an audience-centric content marketing strategy, developed high-value editorial assets addressing client pain points, and established an ongoing digital distribution workflow.",
-    keyOutcomes: [
-      "Positioned the principal as the recognized authority in their regional niche",
-      "Generated continuous qualified inbound consultation enquiries",
-      "Created reusable evergreen content assets that accelerate client trust before the first meeting"
+    id: "independent-private-persona",
+    number: "03",
+    title: "Independent Private Persona",
+    subtitle: "Build your influence without revealing your identity.",
+    category: "Independent Private Persona",
+    clientType: "Women Digital Creators & Privacy-First Brands",
+    tag: "03 • CREATE.",
+    context:
+      "What if you could build a digital creator identity, establish an audience and develop a business without having to become the face of your brand?",
+    challenge:
+      "Many women have the creativity, knowledge and ambition to become digital creators but hesitate to step into the public spotlight.\n\nPrivacy concerns, personal safety, social expectations and the pressure of maintaining a public identity can become barriers to building a creator business. They want to participate in the digital economy without making their real-world identity their public identity.",
+    painPoints: [
+      "Reluctance to reveal their real identity online.",
+      "Privacy and personal safety concerns.",
+      "Lack of technical expertise to develop AI personas.",
+      "Difficulty creating consistent digital content.",
+      "Uncertainty about building an audience and monetising a digital identity."
     ],
-    toolsAndFrameworks: ["Audience Persona Architecture", "Editorial Publishing Cadence", "Inbound Consultation Funnels"]
+    opportunity:
+      "What if you could build a digital creator identity, establish an audience and develop a business without having to become the face of your brand?",
+    solution:
+      "Through Independent Private Persona, we empower women to build independent digital creator businesses using custom-developed AI personas.\n\nFrom conceptualising unique virtual identities and developing their personalities to creating AI-powered content, establishing social media presence and exploring monetisation opportunities, we provide the tools, strategy and support to build a creator business.\n\nYou remain in control of your persona, creative direction, content and business decisions. Your real-world identity doesn't have to become your public identity.",
+    outcomeSummary:
+      "An opportunity to build and operate an independent digital creator business with privacy, creative freedom and control over your virtual identity.",
+    closingStatement: "Your persona. Your business. Your rules.",
+    keyOutcomes: [
+      "Custom-developed AI persona and virtual identity without exposing real-world identity",
+      "AI-powered content production, social media presence, and monetisation strategy",
+      "Complete creative freedom and ownership — Your persona. Your business. Your rules."
+    ],
+    toolsAndFrameworks: [
+      "Custom AI Personas",
+      "Virtual Identity Design",
+      "AI-Powered Content",
+      "Privacy-First Monetisation"
+    ]
   },
   {
-    id: "managed-it-cloud-modernization",
-    title: "Managed IT Infrastructure Modernization & Reliability Shield",
-    category: "Managed IT",
-    clientType: "Multi-Location Retail & Service Enterprise",
-    tag: "Infrastructure & Security",
-    context: "A multi-branch business operating on disjointed on-premise hardware with frequent downtime and unmonitored security vulnerabilities.",
-    challenge: "Unplanned server crashes disrupted transactions, staff lacked reliable remote access, and there was no proactive data backup mechanism.",
-    solution: "Transitioned core operations to a secure managed cloud environment, implemented 24/7 proactive system monitoring, configured automated offsite backups, and established rapid-response IT support.",
-    keyOutcomes: [
-      "Drastically minimized unscheduled system downtime across all retail branches",
-      "Automated encrypted daily backups with verified disaster recovery protocols",
-      "Streamlined IT support tickets under dedicated proactive management"
+    id: "merchandise-online-stores",
+    number: "04",
+    title: "Merchandise & Online Stores",
+    subtitle: "Turn your brand identity into products people can own.",
+    category: "Merchandise & Online Stores",
+    clientType: "Creators, Influencers, Entrepreneurs & Established Businesses",
+    tag: "04 • SELL.",
+    context:
+      "Extend your brand beyond its digital presence and create products, merchandise and experiences that customers can connect with and purchase.",
+    challenge:
+      "A strong brand can build recognition, influence communities and create meaningful connections. However, many creators, entrepreneurs and businesses struggle to translate that brand value into commercially viable products.\n\nCreators have an audience but no merchandise strategy. Entrepreneurs have product ideas but lack the infrastructure to sell them. Established businesses want to expand their product offerings but need a cohesive approach to product development and online retail.",
+    painPoints: [
+      "Brand recognition not translating into additional revenue opportunities.",
+      "Creators struggling to commercialise their influence.",
+      "Difficulty identifying and developing viable product ideas.",
+      "Lack of a cohesive merchandise and product strategy.",
+      "No independent online channel for selling branded products."
     ],
-    toolsAndFrameworks: ["Proactive Monitoring Protocols", "Automated Cloud Backups", "Centralized IT Governance"]
-  },
-  {
-    id: "tech-workflow-integration",
-    title: "Digital Workflow Rationalization & SaaS Stack Optimization",
-    category: "Technology Strategy",
-    clientType: "Growing Tech-Enabled Service Firm",
-    tag: "Digital Workflows",
-    context: "A fast-growing firm experiencing software bloat, paying for overlapping SaaS subscriptions, and losing client data in manual spreadsheet handoffs.",
-    challenge: "Teams were using disconnected tools, leading to duplicated data entry, inconsistent client tracking, and bloated monthly software expenses.",
-    solution: "Audited the complete software ecosystem, eliminated redundant tools, integrated core CRM and project tracking pipelines, and trained staff on cohesive digital workflows.",
+    opportunity:
+      "Extend your brand beyond its digital presence and create products, merchandise and experiences that customers can connect with and purchase.",
+    solution:
+      "We help creators, influencers, entrepreneurs and established businesses transform their brand identities, creative concepts and intellectual property into commercially viable product opportunities.\n\nFrom product conceptualisation and merchandise strategy to brand-led product development and online retail platforms, we help establish the foundation for selling products directly to customers.",
+    outcomeSummary:
+      "A brand that extends beyond visibility and influence into tangible products, new revenue opportunities and stronger customer relationships.",
+    closingStatement: "Turn your brand into something people can own.",
     keyOutcomes: [
-      "Consolidated fragmented SaaS subscriptions, reducing recurring technology overhead",
-      "Automated client data handoffs between marketing, sales, and operations",
-      "Accelerated internal task completion speed through synchronized tooling"
+      "Brand identities, creative concepts, and IP transformed into viable product opportunities",
+      "Cohesive merchandise strategy and brand-led product development",
+      "Independent online retail storefronts for direct-to-customer sales"
     ],
-    toolsAndFrameworks: ["SaaS Stack Audit", "CRM Workflow Automation", "Digital SOP Development"]
+    toolsAndFrameworks: [
+      "Merchandise Strategy",
+      "Brand-Led Product Development",
+      "IP Commercialisation",
+      "Direct-to-Customer Online Stores"
+    ]
   }
 ];
 
@@ -393,9 +465,9 @@ export const CONTACT_FAQS: FaqItem[] = [
   },
   {
     category: "Services & Scope",
-    question: "What core advisory and technology services can I enquire about?",
+    question: "What core capabilities and services can I enquire about?",
     answer:
-      "Aniket Dubey provides four integrated practice areas: Founder & Business Advisory (growth strategy, unit economics, and operational bottleneck removal), Strategic Content Marketing (founder-led authority positioning and inbound lead funnels), Managed IT Services (24/7 proactive infrastructure oversight, cloud management, backups, and cybersecurity baselines), and Business & Technology Strategy (SaaS stack optimization and digital workflow automation)."
+      "Built around the tagline Build. Own. Create. Sell, Aniket Dubey offers four core capabilities: BUILD. — Automated Business Platforms (building, optimizing, and scaling business platforms without technical complexity), OWN. — Independent Creator Platforms (helping creators turn personal brands into owned businesses outside rented social algorithms), CREATE. — Independent Private Persona (empowering women to build privacy-first digital creator businesses through custom AI personas), and SELL. — Merchandise & Online Stores (transforming brand identities, creative concepts, and IP into commercial products and storefronts)."
   },
   {
     category: "Locations Served",

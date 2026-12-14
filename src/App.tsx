@@ -11,10 +11,13 @@ import { AboutPage } from './pages/AboutPage';
 import { ServicesPage } from './pages/ServicesPage';
 import { RecognitionPage } from './pages/RecognitionPage';
 import { ContactPage } from './pages/ContactPage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+import { CookieConsent } from './components/CookieConsent';
 import { ContactFormData } from './types';
 
 function AppContent() {
   const navigate = useNavigate();
+  const [isCookieModalOpen, setIsCookieModalOpen] = useState(false);
   const [formData, setFormData] = useState<ContactFormData>({
     name: '',
     business: '',
@@ -65,13 +68,29 @@ function AppContent() {
             path="/contact"
             element={<ContactPage formData={formData} setFormData={setFormData} />}
           />
+          <Route
+            path="/privacy-policy"
+            element={
+              <PrivacyPolicyPage
+                onOpenCookiePreferences={() => setIsCookieModalOpen(true)}
+              />
+            }
+          />
+          <Route path="/privacy" element={<Navigate to="/privacy-policy" replace />} />
           {/* Catch-all redirect to home */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
 
       {/* Persistent Global Footer */}
-      <Footer />
+      <Footer onOpenCookiePreferences={() => setIsCookieModalOpen(true)} />
+
+      {/* Privacy & Cookie Consent Management */}
+      <CookieConsent
+        isModalOpen={isCookieModalOpen}
+        onOpenModal={() => setIsCookieModalOpen(true)}
+        onCloseModal={() => setIsCookieModalOpen(false)}
+      />
 
       {/* Floating Interactive Elements */}
       <AIChatbot onOpenConsultationForm={() => navigate('/contact')} />

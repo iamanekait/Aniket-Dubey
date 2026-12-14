@@ -26,12 +26,22 @@ export interface ContactFormData {
 
 export interface PortfolioProject {
   id: string;
+  number: string;
   title: string;
-  category: 'Business Consulting' | 'Content Marketing' | 'Managed IT' | 'Technology Strategy';
+  subtitle: string;
+  category:
+    | 'Automated Business Platforms'
+    | 'Independent Creator Platforms'
+    | 'Independent Private Persona'
+    | 'Merchandise & Online Stores';
   clientType: string;
   context: string;
   challenge: string;
+  painPoints: string[];
+  opportunity: string;
   solution: string;
+  outcomeSummary: string;
+  closingStatement?: string;
   keyOutcomes: string[];
   toolsAndFrameworks: string[];
   tag: string;

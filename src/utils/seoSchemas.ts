@@ -41,12 +41,12 @@ export const PERSON_SCHEMA = {
     CONSULTANT_INFO.instagram,
   ],
   knowsAbout: [
+    'Automated Business Platforms',
+    'Independent Creator Platforms',
+    'Independent Private Persona',
+    'Merchandise & Online Stores',
     'Founder-First Business Advisory',
     'Strategic Business Consulting',
-    'Strategic Content Marketing',
-    'Managed IT Services',
-    'Business & Technology Strategy',
-    'Operational Bottleneck Removal',
     'Global Brand Scaling',
   ],
   award:
@@ -158,7 +158,7 @@ export const getServicesSchema = () => ({
       url: `${BASE_URL}/services`,
       name: 'Capabilities & Services | Aniket Dubey | Founder-First Advisory Partner',
       description:
-        'Explore founder-first consulting capabilities: strategic growth planning, content marketing authority engines, managed IT infrastructure, and digital workflow optimization.',
+        'Build. Own. Create. Sell — Explore Automated Business Platforms, Independent Creator Platforms, Independent Private Persona, and Merchandise & Online Stores.',
       isPartOf: {
         '@id': `${BASE_URL}/#website`,
       },
@@ -168,11 +168,11 @@ export const getServicesSchema = () => ({
       mainEntity: {
         '@type': 'Service',
         '@id': `${BASE_URL}/services#service`,
-        name: 'Strategic Business Advisory & Managed IT Services',
+        name: 'Build. Own. Create. Sell — Automated Business Platforms, Independent Creator Platforms, Independent Private Persona & Merchandise & Online Stores',
         provider: {
           '@id': `${BASE_URL}/#person`,
         },
-        serviceType: 'Business Advisory & Managed IT',
+        serviceType: 'Digital Platforms, Creator Ecosystems, AI Personas & Brand Commerce',
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: 'Consulting Capabilities & Services',
@@ -313,6 +313,32 @@ export const getContactSchema = () => ({
       inLanguage: 'en-IN',
     },
     getContactFAQSchema(CONTACT_FAQS, '/contact'),
+  ],
+});
+
+/**
+ * Privacy Policy Page Schema
+ */
+export const getPrivacyPolicySchema = () => ({
+  '@context': 'https://schema.org',
+  '@graph': [
+    PERSON_SCHEMA,
+    {
+      '@type': 'WebPage',
+      '@id': `${BASE_URL}/privacy-policy#webpage`,
+      url: `${BASE_URL}/privacy-policy`,
+      name: 'Privacy Policy | Aniket Dubey',
+      description:
+        'Privacy Policy and regulatory compliance disclosures for aniketdubey.com covering personal information handling, Consent Mode v2, security safeguards, retention, and rights across India, the United States, and Canada.',
+      isPartOf: {
+        '@id': `${BASE_URL}/#website`,
+      },
+      about: {
+        '@id': `${BASE_URL}/#person`,
+      },
+      dateModified: '2026-12-13',
+      inLanguage: 'en-IN',
+    },
   ],
 });
 

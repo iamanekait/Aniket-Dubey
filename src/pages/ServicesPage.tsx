@@ -28,8 +28,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onSelectService }) =
       {/* React Helmet SEO Meta Tags */}
       <SEO
         title="Capabilities & Services | Aniket Dubey | Founder-First Advisory Partner"
-        description="Explore founder-first consulting capabilities: strategic growth planning, content marketing authority engines, managed IT infrastructure, and digital workflow optimization."
-        keywords="Founder-First Advisory, Consulting Capabilities, Business Consulting Services, Strategic Content Marketing, Managed IT Services, Technology Strategy, Business Transformation, Durgapur, West Bengal"
+        description="Build. Own. Create. Sell — Explore Automated Business Platforms, Independent Creator Platforms, Independent Private Persona, and Merchandise & Online Stores."
+        keywords="Build Own Create Sell, Automated Business Platforms, Independent Creator Platforms, Independent Private Persona, AI Personas, Merchandise & Online Stores, Brand Commerce, Aniket Dubey, Durgapur, West Bengal"
         canonicalPath={activePath}
         ogType="website"
         breadcrumbs={[
@@ -60,13 +60,13 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onSelectService }) =
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#D15301]/10 border border-[#D15301]/30 text-[#D15301] text-xs font-bold uppercase tracking-wider mb-4 backdrop-blur-md">
-              Founder-First Practice Areas
+              Build. Own. Create. Sell
             </div>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-[#F5F2ED] tracking-tight leading-tight mb-4 drop-shadow-md">
-              Strategic Advisory Capabilities Built for Founder Execution and Measurable Impact.
+              Platform, Creator & Brand Capabilities Built for Ownership and Scale.
             </h1>
             <p className="text-base sm:text-lg text-[#A6A6A6] leading-relaxed drop-shadow-sm">
-              Explore four core practice areas engineered by a founder-first strategic business advisory partner to align commercial strategy, market authority, and resilient technology infrastructure.
+              BUILD. Automated Business Platforms &bull; OWN. Independent Creator Platforms &bull; CREATE. Independent Private Persona &bull; SELL. Merchandise &amp; Online Stores.
             </p>
           </div>
         </div>
@@ -81,17 +81,17 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onSelectService }) =
           <div className="bg-gradient-to-r from-[#121212] via-[#642E02]/30 to-[#121212] border border-[#292929] rounded-2xl p-8 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-2xl">
             <div className="space-y-2 max-w-2xl">
               <h3 className="text-xl sm:text-2xl font-bold text-[#F5F2ED]">
-                Need a combination of Business Consulting and Managed IT?
+                Need a tailored combination of platforms, creator ownership, or brand commerce?
               </h3>
               <p className="text-sm text-[#A6A6A6] leading-relaxed">
-                Most growing businesses require integrated advisory where digital infrastructure, content communication, and business planning reinforce one another.
+                Many businesses and creators benefit from combining automated platforms, owned digital ecosystems, and custom merchandise storefronts into one cohesive strategy.
               </p>
             </div>
             <button
-              onClick={() => handleSelectService('Integrated Business + IT Advisory')}
+              onClick={() => handleSelectService('Integrated Business + Platform Advisory')}
               className="px-6 py-3.5 bg-[#D15301] hover:bg-[#B94700] active:scale-95 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-md shadow-[#D15301]/25 shrink-0 cursor-pointer inline-flex items-center gap-2"
             >
-              <span>Discuss Integrated Advisory</span>
+              <span>Discuss Integrated Capabilities</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>

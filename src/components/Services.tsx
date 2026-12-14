@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Briefcase, Layers, Server, Cpu, ArrowUpRight, Check, Sparkles } from 'lucide-react';
+import { Cpu, Globe, ShoppingBag, ArrowUpRight, Check, Sparkles } from 'lucide-react';
 import { SERVICES } from '../data';
 import { ServiceItem } from '../types';
 import { SEO, createServiceSEOProps } from './SEO';
@@ -13,16 +13,16 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
 
   const getServiceIcon = (id: string) => {
     switch (id) {
-      case 'business-consulting':
-        return <Briefcase className="w-6 h-6 text-[#D15301]" />;
-      case 'content-marketing':
-        return <Layers className="w-6 h-6 text-[#D15301]" />;
-      case 'managed-it':
-        return <Server className="w-6 h-6 text-[#D15301]" />;
-      case 'business-tech-strategy':
+      case 'automated-business-platforms':
         return <Cpu className="w-6 h-6 text-[#D15301]" />;
+      case 'independent-creator-platforms':
+        return <Globe className="w-6 h-6 text-[#D15301]" />;
+      case 'independent-private-persona':
+        return <Sparkles className="w-6 h-6 text-[#D15301]" />;
+      case 'merchandise-online-stores':
+        return <ShoppingBag className="w-6 h-6 text-[#D15301]" />;
       default:
-        return <Briefcase className="w-6 h-6 text-[#D15301]" />;
+        return <Cpu className="w-6 h-6 text-[#D15301]" />;
     }
   };
 
@@ -32,13 +32,13 @@ export const Services: React.FC<ServicesProps> = ({ onSelectService }) => {
         {/* Section Header */}
         <div className="max-w-3xl mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#D15301]/10 border border-[#D15301]/30 text-[#D15301] text-xs font-bold uppercase tracking-wider mb-4">
-            Core Service Offerings
+            Build. Own. Create. Sell
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F5F2ED] tracking-tight leading-tight mb-4">
-            Tailored Consulting Services Built for Execution and Impact.
+            Capabilities Built for Businesses, Creators, and Digital Brands.
           </h2>
           <p className="text-base sm:text-lg text-[#A6A6A6] leading-relaxed">
-            Every engagement is structured around your specific business reality — combining high-level strategic advisory with hands-on content marketing and managed IT infrastructure support.
+            BUILD. Automated Business Platforms, OWN. Independent Creator Platforms, CREATE. Independent Private Persona, and SELL. Merchandise &amp; Online Stores.
           </p>
         </div>
 

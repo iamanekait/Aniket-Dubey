@@ -151,7 +151,7 @@ function formatSafeTelHref(phone: string): string | null {
  */
 export function buildContactEmailTemplates(
   enquiry: SanitizedEnquiry,
-  clientIp: string
+  _clientIp: string
 ): { subject: string; plainText: string; htmlContent: string; mailtoUrl: string } {
   const subject = sanitizeHeaderText(
     `[New Consultation Enquiry] ${enquiry.name} (${enquiry.business}) - ${enquiry.service} [Ref: ${enquiry.id}]`,
@@ -162,7 +162,6 @@ export function buildContactEmailTemplates(
 ============================================================
 Reference ID:    ${enquiry.id}
 Date & Time:     ${new Date(enquiry.submittedAt).toUTCString()}
-Client IP:       ${clientIp}
 
 CLIENT CONTACT DETAILS:
 ------------------------------------------------------------

@@ -4,7 +4,11 @@ import { Phone, Mail, MapPin, ArrowUpRight, Linkedin, Instagram } from 'lucide-r
 import { CONSULTANT_INFO } from '../data';
 import { BrandMark } from './BrandLogo';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onOpenCookiePreferences?: () => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
   return (
     <footer id="main-footer" className="bg-[#030303] border-t border-[#292929] pt-16 pb-12 text-[#A6A6A6] text-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -78,30 +82,44 @@ export const Footer: React.FC = () => {
               <li>
                 <Link to="/contact" className="text-[#A6A6A6] hover:text-[#D15301] transition-colors">Contact & Location</Link>
               </li>
+              <li>
+                <Link to="/privacy-policy" className="text-[#A6A6A6] hover:text-[#D15301] transition-colors">Privacy Policy</Link>
+              </li>
             </ul>
           </div>
 
-          {/* Practice Areas */}
+          {/* Capabilities */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#F5F2ED] mb-4">
-              Advisory Pillars
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#F5F2ED] mb-1">
+              Capabilities
             </h4>
+            <span className="block text-[11px] font-semibold text-[#D15301] mb-3">
+              Build. Own. Create. Sell
+            </span>
             <ul className="space-y-2 text-xs">
               <li>
-                <span className="text-[#F5F2ED]">Business Consulting</span>
-                <span className="block text-[11px] text-[#A6A6A6]/80">Growth planning & strategy</span>
+                <Link to="/capabilities" className="text-[#F5F2ED] hover:text-[#D15301] transition-colors">
+                  <span className="text-[#D15301] font-bold">BUILD.</span> — Automated Business Platforms
+                </Link>
+                <span className="block text-[11px] text-[#A6A6A6]/80">Build, optimize &amp; scale systems</span>
               </li>
               <li>
-                <span className="text-[#F5F2ED]">Strategic Content Marketing</span>
-                <span className="block text-[11px] text-[#A6A6A6]/80">Audience positioning & reach</span>
+                <Link to="/capabilities" className="text-[#F5F2ED] hover:text-[#D15301] transition-colors">
+                  <span className="text-[#D15301] font-bold">OWN.</span> — Independent Creator Platforms
+                </Link>
+                <span className="block text-[11px] text-[#A6A6A6]/80">Owned brands outside algorithms</span>
               </li>
               <li>
-                <span className="text-[#F5F2ED]">Managed IT Services</span>
-                <span className="block text-[11px] text-[#A6A6A6]/80">Ongoing IT & infrastructure</span>
+                <Link to="/capabilities" className="text-[#F5F2ED] hover:text-[#D15301] transition-colors">
+                  <span className="text-[#D15301] font-bold">CREATE.</span> — Independent Private Persona
+                </Link>
+                <span className="block text-[11px] text-[#A6A6A6]/80">AI persona creator businesses</span>
               </li>
               <li>
-                <span className="text-[#F5F2ED]">Business & Technology Strategy</span>
-                <span className="block text-[11px] text-[#A6A6A6]/80">Digital workflows & efficiency</span>
+                <Link to="/capabilities" className="text-[#F5F2ED] hover:text-[#D15301] transition-colors">
+                  <span className="text-[#D15301] font-bold">SELL.</span> — Merchandise &amp; Online Stores
+                </Link>
+                <span className="block text-[11px] text-[#A6A6A6]/80">Products, merch &amp; IP commerce</span>
               </li>
             </ul>
           </div>
@@ -172,6 +190,24 @@ export const Footer: React.FC = () => {
 
         {/* Bottom divider and center-aligned credit */}
         <div className="pt-8 border-t border-[#292929] text-center space-y-3">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs">
+            <Link
+              to="/privacy-policy"
+              className="text-[#F5F2ED] hover:text-[#D15301] underline underline-offset-4 decoration-[#292929] hover:decoration-[#D15301] transition-colors"
+            >
+              Privacy Policy
+            </Link>
+            <span className="text-[#292929]" aria-hidden="true">•</span>
+            <button
+              type="button"
+              onClick={onOpenCookiePreferences}
+              id="footer-cookie-preferences-btn"
+              className="text-[#A6A6A6] hover:text-[#D15301] underline underline-offset-4 decoration-[#292929] hover:decoration-[#D15301] transition-colors cursor-pointer"
+            >
+              Cookie Preferences
+            </button>
+          </div>
+
           <p className="text-xs text-[#A6A6A6]">
             Developed by{' '}
             <a
@@ -185,7 +221,7 @@ export const Footer: React.FC = () => {
           </p>
 
           <p className="text-[11px] text-[#A6A6A6]/70 max-w-2xl mx-auto">
-            © {new Date().getFullYear()} Aniket Dubey. All rights reserved. Professional business consulting, content marketing, and managed IT services in Durgapur, West Bengal, India.
+            © {new Date().getFullYear()} Aniket Dubey. All rights reserved. Build. Own. Create. Sell — Automated Business Platforms, Independent Creator Platforms, Independent Private Persona, and Merchandise &amp; Online Stores in Durgapur, West Bengal, India.
           </p>
         </div>
       </div>
