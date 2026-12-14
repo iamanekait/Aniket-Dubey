@@ -5,6 +5,7 @@ import contactHandler from "./api/contact";
 import chatHandler from "./api/chat";
 import healthHandler from "./api/health";
 
+dotenv.config({ path: ".env.local" });
 dotenv.config();
 
 const app = express();

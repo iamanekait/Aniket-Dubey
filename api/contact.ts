@@ -23,6 +23,9 @@ const ALLOWED_CONTACT_FIELDS = new Set([
   "message",
   "website_hp",
   "_rendered_at",
+  "privacyAcknowledged",
+  "privacyAcknowledgedAt",
+  "privacyPolicyVersion",
 ]);
 
 export interface SanitizedEnquiry {
@@ -34,6 +37,9 @@ export interface SanitizedEnquiry {
   service: string;
   message: string;
   submittedAt: string;
+  privacyAcknowledged: boolean;
+  privacyAcknowledgedAt: string;
+  privacyPolicyVersion: string;
 }
 
 // Mask sensitive identifiers in server-side logs (never expose secrets or raw passwords)
@@ -179,6 +185,14 @@ BUSINESS OVERVIEW & OBJECTIVES:
 ${enquiry.message}
 
 ============================================================
+PRIVACY POLICY ACKNOWLEDGEMENT RECORD:
+------------------------------------------------------------
+Status:          ${enquiry.privacyAcknowledged ? "Acknowledged" : "Not Acknowledged"}
+Acknowledged At: ${new Date(enquiry.privacyAcknowledgedAt).toUTCString()} (${enquiry.privacyAcknowledgedAt})
+Policy Version:  ${enquiry.privacyPolicyVersion}
+Scope:           Enquiry response processing only (not marketing or analytics consent)
+
+============================================================
 Target Destination: ${TARGET_RECIPIENT_EMAIL}
 Website: aniketdubey.com (Dubey Conglomerate)
 Direct reply to this email will respond to: ${enquiry.email}
@@ -192,6 +206,8 @@ Direct reply to this email will respond to: ${enquiry.email}
   const escService = escapeHtml(enquiry.service);
   const escMessage = escapeHtml(enquiry.message);
   const escRecipient = escapeHtml(TARGET_RECIPIENT_EMAIL);
+  const escAckAt = escapeHtml(new Date(enquiry.privacyAcknowledgedAt).toUTCString());
+  const escPolicyVersion = escapeHtml(enquiry.privacyPolicyVersion);
 
   const safeMailtoHref = STRICT_EMAIL_REGEX.test(enquiry.email)
     ? `mailto:${escapeHtmlAttr(encodeURIComponent(enquiry.email).replace(/%40/g, "@"))}`
@@ -261,6 +277,11 @@ Direct reply to this email will respond to: ${enquiry.email}
         <div class="msg-box">${escMessage}</div>
       </div>
       <div class="recipients">
+        <strong style="color: #F5F2ED;">Privacy Policy Acknowledgement Record:</strong><br/>
+        Status: Acknowledged &bull; Timestamp: ${escAckAt} &bull; Policy Version: ${escPolicyVersion}<br/>
+        <span style="color: #888;">Scope: Enquiry response processing only (does not grant marketing or analytics consent).</span>
+      </div>
+      <div class="recipients">
         <strong style="color: #F5F2ED;">Direct Notification Destination:</strong><br/>
         ${escRecipient}
       </div>
@@ -296,7 +317,7 @@ Direct reply to this email will respond to: ${enquiry.email}
 }
 
 function getSmtpConfig() {
-  const host = resolveServerEnv("SMTP_HOST", "SMTP_SERVER", "MAIL_HOST", "MAIL_SERVER", "EMAIL_HOST");
+  const explicitHost = resolveServerEnv("SMTP_HOST", "SMTP_SERVER", "MAIL_HOST", "MAIL_SERVER", "EMAIL_HOST");
   const portRaw = resolveServerEnv("SMTP_PORT", "MAIL_PORT", "EMAIL_PORT");
   const secureRaw = resolveServerEnv("SMTP_SECURE", "MAIL_SECURE", "EMAIL_SECURE")?.toLowerCase();
   const rawUser = resolveServerEnv(
@@ -318,13 +339,26 @@ function getSmtpConfig() {
   );
   const fromRaw = resolveServerEnv("SMTP_FROM", "MAIL_FROM", "EMAIL_FROM");
 
+  const hasGmailCredentials = Boolean(
+    resolveServerEnv("GMAIL_USER", "GMAIL_APP_PASS", "GMAIL_APP_PASSWORD") ||
+      rawUser?.toLowerCase().includes("@gmail.com")
+  );
+  const host = explicitHost || (hasGmailCredentials ? "smtp.gmail.com" : undefined);
+
   if (!host || !rawUser || !rawPass) {
     return null;
   }
 
   const portDigits = portRaw ? portRaw.replace(/[^0-9]/g, "") : "";
   const parsedPort = portDigits ? parseInt(portDigits, 10) : NaN;
-  const secure = secureRaw === "true" ? true : secureRaw === "false" ? false : parsedPort === 465;
+  const secure =
+    secureRaw === "true"
+      ? true
+      : secureRaw === "false"
+        ? false
+        : !isNaN(parsedPort)
+          ? parsedPort === 465
+          : hasGmailCredentials || host.toLowerCase() === "smtp.gmail.com";
   const port = !isNaN(parsedPort) && parsedPort > 0 && parsedPort <= 65535 ? parsedPort : secure ? 465 : 587;
 
   const user = rawUser.replace(/[\s"'\\]+/g, "");
@@ -356,41 +390,22 @@ async function sendViaSmtp(
     `[SMTP Dispatch] Connecting to ${config.host}:${config.port} | Secure: ${config.secure} | User: ${maskUser(config.user)}`
   );
 
-  const isGmail = config.host.includes("gmail.com") || config.user.includes("@gmail.com");
-
-  const transporter = nodemailer.createTransport(
-    isGmail
-      ? {
-          service: "gmail",
-          auth: {
-            user: config.user,
-            pass: config.pass,
-          },
-          connectionTimeout: 10000,
-          greetingTimeout: 6000,
-          socketTimeout: 15000,
-          tls: {
-            rejectUnauthorized: true,
-            minVersion: "TLSv1.2",
-          },
-        }
-      : {
-          host: config.host,
-          port: config.port,
-          secure: config.secure,
-          auth: {
-            user: config.user,
-            pass: config.pass,
-          },
-          connectionTimeout: 10000,
-          greetingTimeout: 6000,
-          socketTimeout: 15000,
-          tls: {
-            rejectUnauthorized: true,
-            minVersion: "TLSv1.2",
-          },
-        }
-  );
+  const transporter = nodemailer.createTransport({
+    host: config.host,
+    port: config.port,
+    secure: config.secure,
+    auth: {
+      user: config.user,
+      pass: config.pass,
+    },
+    connectionTimeout: 10000,
+    greetingTimeout: 6000,
+    socketTimeout: 15000,
+    tls: {
+      rejectUnauthorized: true,
+      minVersion: "TLSv1.2",
+    },
+  });
 
   try {
     const info = await transporter.sendMail({
@@ -543,7 +558,19 @@ export default async function handler(req: any, res: any) {
       }
     }
 
-    const { name, business, email, phone, service, message, website_hp, _rendered_at } = body;
+    const {
+      name,
+      business,
+      email,
+      phone,
+      service,
+      message,
+      website_hp,
+      _rendered_at,
+      privacyAcknowledged,
+      privacyAcknowledgedAt,
+      privacyPolicyVersion,
+    } = body;
 
     // Type checks for all supplied fields
     if (
@@ -554,7 +581,10 @@ export default async function handler(req: any, res: any) {
       (service !== undefined && typeof service !== "string") ||
       (message !== undefined && typeof message !== "string") ||
       (website_hp !== undefined && typeof website_hp !== "string") ||
-      (_rendered_at !== undefined && typeof _rendered_at !== "number")
+      (_rendered_at !== undefined && typeof _rendered_at !== "number") ||
+      (privacyAcknowledged !== undefined && typeof privacyAcknowledged !== "boolean") ||
+      (privacyAcknowledgedAt !== undefined && typeof privacyAcknowledgedAt !== "string") ||
+      (privacyPolicyVersion !== undefined && typeof privacyPolicyVersion !== "string")
     ) {
       return sendJson(res, 400, { success: false, error: "Invalid field data type in submission." });
     }
@@ -640,6 +670,22 @@ export default async function handler(req: any, res: any) {
       });
     }
 
+    if (privacyAcknowledged !== true) {
+      return sendJson(res, 400, {
+        success: false,
+        error: "Please acknowledge the Privacy Policy before submitting your enquiry.",
+      });
+    }
+
+    const parsedAckTime =
+      typeof privacyAcknowledgedAt === "string" && !Number.isNaN(Date.parse(privacyAcknowledgedAt))
+        ? new Date(privacyAcknowledgedAt).toISOString()
+        : new Date().toISOString();
+    const cleanPolicyVersion =
+      typeof privacyPolicyVersion === "string" && privacyPolicyVersion.trim()
+        ? sanitizeHeaderText(privacyPolicyVersion, 32)
+        : "2026-12-13";
+
     // 6. Distributed Rate Limiting (max 5 requests / 60s per trusted IP) & Duplicate Check (60s TTL)
     const rate = await checkRateLimit("contact", clientIp, 5, 60);
     if (!rate.allowed) {
@@ -661,6 +707,7 @@ export default async function handler(req: any, res: any) {
 
     // 7. Build escaped email templates
     const id = `ENQ-${Date.now()}-${Math.floor(100 + Math.random() * 900)}`;
+    const nowIso = new Date().toISOString();
     const enquiry: SanitizedEnquiry = {
       id,
       name: cleanName,
@@ -669,7 +716,10 @@ export default async function handler(req: any, res: any) {
       phone: rawPhone || "Not provided",
       service: cleanService,
       message: cleanMessage,
-      submittedAt: new Date().toISOString(),
+      submittedAt: nowIso,
+      privacyAcknowledged: true,
+      privacyAcknowledgedAt: parsedAckTime,
+      privacyPolicyVersion: cleanPolicyVersion,
     };
 
     const { subject, plainText, htmlContent, mailtoUrl } = buildContactEmailTemplates(
@@ -697,6 +747,9 @@ export default async function handler(req: any, res: any) {
             phone: enquiry.phone,
             service: enquiry.service,
             submittedAt: enquiry.submittedAt,
+            privacyAcknowledged: enquiry.privacyAcknowledged,
+            privacyAcknowledgedAt: enquiry.privacyAcknowledgedAt,
+            privacyPolicyVersion: enquiry.privacyPolicyVersion,
           },
           message: `Your consultation request has been delivered to ${TARGET_RECIPIENT_EMAIL}. Aniket Dubey will review your business requirements personally.`,
         });
@@ -720,6 +773,9 @@ export default async function handler(req: any, res: any) {
             phone: enquiry.phone,
             service: enquiry.service,
             submittedAt: enquiry.submittedAt,
+            privacyAcknowledged: enquiry.privacyAcknowledged,
+            privacyAcknowledgedAt: enquiry.privacyAcknowledgedAt,
+            privacyPolicyVersion: enquiry.privacyPolicyVersion,
           },
           message: `Your consultation request has been delivered to ${TARGET_RECIPIENT_EMAIL}. Aniket Dubey will review your business requirements personally.`,
         });
@@ -743,14 +799,26 @@ export default async function handler(req: any, res: any) {
             phone: enquiry.phone,
             service: enquiry.service,
             submittedAt: enquiry.submittedAt,
+            privacyAcknowledged: enquiry.privacyAcknowledged,
+            privacyAcknowledgedAt: enquiry.privacyAcknowledgedAt,
+            privacyPolicyVersion: enquiry.privacyPolicyVersion,
           },
           message: `Your consultation request has been delivered to ${TARGET_RECIPIENT_EMAIL}. Aniket Dubey will review your business requirements personally.`,
         });
       }
     }
 
+    const hasConfiguredProvider = Boolean(
+      smtpCfg || resolveServerEnv("RESEND_API_KEY") || resolveServerEnv("BREVO_API_KEY")
+    );
+
     // 9. Delivery failed or no mail provider configured: never return HTTP 200 and never expose internal infra details
-    console.error(`[Enquiry Delivery Failed] Reference ${enquiry.id} could not be dispatched.`);
+    if (hasConfiguredProvider) {
+      console.error(`[Enquiry Delivery Failed] Reference ${enquiry.id} could not be dispatched by configured provider.`);
+    } else {
+      console.warn(`[Enquiry Dispatch Notice] Reference ${enquiry.id}: no mail transport configured in this environment; returning mailto fallback.`);
+    }
+
     return sendJson(res, 503, {
       success: false,
       delivered: false,

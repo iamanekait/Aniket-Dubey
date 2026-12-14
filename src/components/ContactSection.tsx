@@ -27,6 +27,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ formData, setFor
   const [submitting, setSubmitting] = useState(false);
   const [honeypot, setHoneypot] = useState('');
   const renderTimeRef = React.useRef<number>(Date.now());
+  const privacyCheckboxRef = React.useRef<HTMLInputElement | null>(null);
+  const [privacyAcknowledged, setPrivacyAcknowledged] = useState(false);
+  const [acknowledgedAt, setAcknowledgedAt] = useState<string | null>(null);
+  const [privacyError, setPrivacyError] = useState<string | null>(null);
   const [submitResult, setSubmitResult] = useState<{
     success: boolean;
     referenceId?: string;
@@ -70,6 +74,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ formData, setFor
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
+    setPrivacyError(null);
     setFallbackMailtoUrl(null);
 
     // Client-side validation
@@ -90,7 +95,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ formData, setFor
       setErrorMsg('Please provide details about your business objectives or challenges (at least 10 characters).');
       return;
     }
+    if (!privacyAcknowledged) {
+      setPrivacyError('Please acknowledge the Privacy Policy before submitting your enquiry.');
+      privacyCheckboxRef.current?.focus();
+      return;
+    }
 
+    const ackTimestamp = acknowledgedAt || new Date().toISOString();
     const snapshot: ContactFormData = { ...formData };
     setSubmitting(true);
 
@@ -113,6 +124,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ formData, setFor
       ...formData,
       website_hp: honeypot, // Honeypot field for spam prevention
       _rendered_at: renderTimeRef.current, // Form load timestamp for bot detection
+      privacyAcknowledged: true,
+      privacyAcknowledgedAt: ackTimestamp,
+      privacyPolicyVersion: '2026-12-13',
     };
 
     try {
@@ -153,6 +167,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ formData, setFor
           message: '',
         });
         setHoneypot('');
+        setPrivacyAcknowledged(false);
+        setAcknowledgedAt(null);
+        setPrivacyError(null);
         renderTimeRef.current = Date.now();
       }
       // CASE 2: 429 Rate Limit
@@ -583,6 +600,58 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ formData, setFor
                       placeholder="Briefly describe your company, your key growth challenges, and what you hope to achieve through consulting..."
                       className="w-full px-3.5 py-2.5 bg-[#080808] border border-[#292929] rounded-lg text-base sm:text-sm text-[#F5F2ED] placeholder-[#A6A6A6]/60 focus:outline-none focus:ring-2 focus:ring-[#D15301] focus:border-[#D15301] transition-all resize-y"
                     />
+                  </div>
+
+                  {/* Privacy Policy Acknowledgement */}
+                  <div className="pt-1">
+                    <div
+                      className={`flex items-start gap-3 p-3.5 rounded-lg bg-[#080808] border transition-colors ${
+                        privacyError ? 'border-red-600/80' : 'border-[#292929]'
+                      }`}
+                    >
+                      <input
+                        ref={privacyCheckboxRef}
+                        type="checkbox"
+                        id="form-privacy-ack"
+                        name="privacyAcknowledged"
+                        checked={privacyAcknowledged}
+                        onChange={(e) => {
+                          const checked = e.target.checked;
+                          setPrivacyAcknowledged(checked);
+                          setAcknowledgedAt(checked ? new Date().toISOString() : null);
+                          if (checked && privacyError) {
+                            setPrivacyError(null);
+                          }
+                        }}
+                        aria-required="true"
+                        aria-invalid={Boolean(privacyError)}
+                        aria-describedby={privacyError ? 'privacy-ack-error' : undefined}
+                        className="mt-0.5 h-4 w-4 shrink-0 rounded border-[#292929] bg-[#121212] accent-[#D15301] text-[#D15301] focus:outline-none focus:ring-2 focus:ring-[#D15301] focus:ring-offset-1 focus:ring-offset-[#080808] cursor-pointer"
+                      />
+                      <label
+                        htmlFor="form-privacy-ack"
+                        className="text-xs text-[#A6A6A6] leading-relaxed cursor-pointer select-none"
+                      >
+                        I have read and understood the{' '}
+                        <Link
+                          to="/privacy-policy"
+                          className="text-[#D15301] hover:text-[#B94700] underline underline-offset-2 font-semibold focus:outline-none focus:ring-1 focus:ring-[#D15301] rounded-xs"
+                        >
+                          Privacy Policy
+                        </Link>{' '}
+                        and acknowledge how my personal information will be collected and used to respond to my enquiry.
+                      </label>
+                    </div>
+                    {privacyError && (
+                      <p
+                        id="privacy-ack-error"
+                        role="alert"
+                        className="mt-2 flex items-center gap-1.5 text-xs text-red-400 font-medium"
+                      >
+                        <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                        <span>{privacyError}</span>
+                      </p>
+                    )}
                   </div>
 
                   {/* Submit Button */}

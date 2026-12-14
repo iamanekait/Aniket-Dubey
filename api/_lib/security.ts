@@ -9,9 +9,41 @@ const PRODUCTION_ALLOWED_ORIGINS = new Set<string>([
   "https://www.aniketdubey.com",
 ]);
 
+function addOriginCandidate(set: Set<string>, raw?: string) {
+  if (!raw) return;
+  const cleaned = raw.trim();
+  if (!cleaned) return;
+  try {
+    const normalized = cleaned.startsWith("http") ? cleaned : `https://${cleaned}`;
+    set.add(new URL(normalized).origin);
+  } catch {
+    // Ignore invalid URL strings
+  }
+}
+
 function isOriginAllowed(origin: string | undefined): boolean {
   if (!origin) return false;
   if (PRODUCTION_ALLOWED_ORIGINS.has(origin)) return true;
+
+  const platformOrigins = new Set<string>();
+  addOriginCandidate(platformOrigins, process.env.APP_URL);
+  addOriginCandidate(platformOrigins, process.env.VERCEL_URL);
+  addOriginCandidate(platformOrigins, process.env.VERCEL_BRANCH_URL);
+  addOriginCandidate(platformOrigins, process.env.VERCEL_PROJECT_PRODUCTION_URL);
+  if (platformOrigins.has(origin)) return true;
+
+  // Permit Vercel preview deployment URLs during Vercel preview builds
+  if (process.env.VERCEL_ENV === "preview" && /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(origin)) {
+    return true;
+  }
+
+  // Permit AI Studio cloud preview hosts (ais-dev & ais-pre) outside Vercel production
+  if (
+    process.env.VERCEL !== "1" &&
+    /^https:\/\/ais-(?:dev|pre)-[a-z0-9-]+\.[a-z0-9.-]+\.run\.app$/i.test(origin)
+  ) {
+    return true;
+  }
 
   // Permit local Vite/Express development origins ONLY outside production
   if (process.env.NODE_ENV !== "production") {
@@ -20,10 +52,6 @@ function isOriginAllowed(origin: string | undefined): boolean {
       origin === "http://127.0.0.1:3000" ||
       origin === "http://localhost:5173"
     ) {
-      return true;
-    }
-    // Allow AI Studio cloud preview hosts in non-production dev environments
-    if (/^https:\/\/ais-[a-z0-9-]+\.[a-z0-9.-]+\.run\.app$/i.test(origin)) {
       return true;
     }
   }
