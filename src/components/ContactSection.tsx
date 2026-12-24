@@ -205,13 +205,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ formData, setFor
         {/* Header */}
         <div className="max-w-3xl mb-16">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#D15301]/10 border border-[#D15301]/30 text-[#D15301] text-xs font-bold uppercase tracking-wider mb-4">
-            Contact & Consultation
+            Start a Conversation
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#F5F2ED] tracking-tight leading-tight mb-4">
-            Connect Directly with Aniket Dubey.
+            What are you looking to achieve?
           </h2>
           <p className="text-base sm:text-lg text-[#A6A6A6] leading-relaxed">
-            Schedule an initial consultation to discuss your business strategy, content marketing initiatives, or managed IT requirements.
+            Share your requirements and I&apos;ll get back to you to discuss the next steps.
           </p>
         </div>
 

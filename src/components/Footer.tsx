@@ -71,16 +71,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
                 <Link to="/" className="text-[#A6A6A6] hover:text-[#D15301] transition-colors">Home</Link>
               </li>
               <li>
-                <Link to="/about" className="text-[#A6A6A6] hover:text-[#D15301] transition-colors">About Aniket</Link>
+                <Link to="/about" className="text-[#A6A6A6] hover:text-[#D15301] transition-colors">About</Link>
               </li>
               <li>
-                <Link to="/capabilities" className="text-[#A6A6A6] hover:text-[#D15301] transition-colors">Capabilities & Services</Link>
+                <Link to="/capabilities" className="text-[#A6A6A6] hover:text-[#D15301] transition-colors">Capabilities</Link>
               </li>
               <li>
                 <Link to="/recognition" className="text-[#A6A6A6] hover:text-[#D15301] transition-colors">Recognition</Link>
               </li>
               <li>
-                <Link to="/contact" className="text-[#A6A6A6] hover:text-[#D15301] transition-colors">Contact & Location</Link>
+                <Link to="/contact" className="text-[#A6A6A6] hover:text-[#D15301] transition-colors">Contact</Link>
               </li>
               <li>
                 <Link to="/privacy-policy" className="text-[#A6A6A6] hover:text-[#D15301] transition-colors">Privacy Policy</Link>
@@ -90,36 +90,33 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
 
           {/* Capabilities */}
           <div>
-            <h4 className="text-xs font-bold uppercase tracking-wider text-[#F5F2ED] mb-1">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-[#F5F2ED] mb-4">
               Capabilities
             </h4>
-            <span className="block text-[11px] font-semibold text-[#D15301] mb-3">
-              Build. Own. Create. Sell
-            </span>
-            <ul className="space-y-2 text-xs">
+            <ul className="space-y-2.5 text-xs">
               <li>
-                <Link to="/capabilities" className="text-[#F5F2ED] hover:text-[#D15301] transition-colors">
-                  <span className="text-[#D15301] font-bold">BUILD.</span> — Automated Business Platforms
+                <Link to="/capabilities" className="text-[#F5F2ED] hover:text-[#D15301] transition-colors font-medium">
+                  <span className="text-[#D15301] font-mono tabular-nums font-bold mr-1.5">01.</span>Brand Positioning
                 </Link>
-                <span className="block text-[11px] text-[#A6A6A6]/80">Build, optimize &amp; scale systems</span>
+                <span className="block text-[11px] text-[#A6A6A6]/80 mt-0.5">Brand identity, positioning &amp; creative direction</span>
               </li>
               <li>
-                <Link to="/capabilities" className="text-[#F5F2ED] hover:text-[#D15301] transition-colors">
-                  <span className="text-[#D15301] font-bold">OWN.</span> — Independent Creator Platforms
+                <Link to="/capabilities" className="text-[#F5F2ED] hover:text-[#D15301] transition-colors font-medium">
+                  <span className="text-[#D15301] font-mono tabular-nums font-bold mr-1.5">02.</span>Online Presence &amp; Infrastructure
                 </Link>
-                <span className="block text-[11px] text-[#A6A6A6]/80">Owned brands outside algorithms</span>
+                <span className="block text-[11px] text-[#A6A6A6]/80 mt-0.5">Business platforms, websites &amp; digital ecosystems</span>
               </li>
               <li>
-                <Link to="/capabilities" className="text-[#F5F2ED] hover:text-[#D15301] transition-colors">
-                  <span className="text-[#D15301] font-bold">CREATE.</span> — Independent Private Persona
+                <Link to="/capabilities" className="text-[#F5F2ED] hover:text-[#D15301] transition-colors font-medium">
+                  <span className="text-[#D15301] font-mono tabular-nums font-bold mr-1.5">03.</span>Customer Acquisition
                 </Link>
-                <span className="block text-[11px] text-[#A6A6A6]/80">AI persona creator businesses</span>
+                <span className="block text-[11px] text-[#A6A6A6]/80 mt-0.5">Visibility, qualified audiences &amp; enquiries</span>
               </li>
               <li>
-                <Link to="/capabilities" className="text-[#F5F2ED] hover:text-[#D15301] transition-colors">
-                  <span className="text-[#D15301] font-bold">SELL.</span> — Merchandise &amp; Online Stores
+                <Link to="/capabilities" className="text-[#F5F2ED] hover:text-[#D15301] transition-colors font-medium">
+                  <span className="text-[#D15301] font-mono tabular-nums font-bold mr-1.5">04.</span>Business Automation
                 </Link>
-                <span className="block text-[11px] text-[#A6A6A6]/80">Products, merch &amp; IP commerce</span>
+                <span className="block text-[11px] text-[#A6A6A6]/80 mt-0.5">AI integration, workflows &amp; scalable systems</span>
               </li>
             </ul>
           </div>
@@ -221,7 +218,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
           </p>
 
           <p className="text-[11px] text-[#A6A6A6]/70 max-w-2xl mx-auto">
-            © {new Date().getFullYear()} Aniket Dubey. All rights reserved. Build. Own. Create. Sell — Automated Business Platforms, Independent Creator Platforms, Independent Private Persona, and Merchandise &amp; Online Stores in Durgapur, West Bengal, India.
+            © {new Date().getFullYear()} Aniket Dubey. All rights reserved. Build a recognizable brand. Attract the right customers. Grow your business with the right strategy and technology. Durgapur, West Bengal, India.
           </p>
         </div>
       </div>

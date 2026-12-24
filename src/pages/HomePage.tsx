@@ -1,500 +1,311 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import {
-  ArrowRight,
-  CheckCircle2,
-  ShieldCheck,
-  Briefcase,
-  Layers,
-  Compass,
-  Target,
-  Zap,
-  ChevronRight,
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Hero } from '../components/Hero';
-import { SEO, createCaseStudySEOProps } from '../components/SEO';
+import { SEO } from '../components/SEO';
 import { getHomeSchema } from '../utils/seoSchemas';
-import {
-  SERVICES,
-  PERSONAL_MANIFESTO,
-  CONSULTANT_INFO,
-  FOUNDER_FIRST_ADVANTAGES,
-  PORTFOLIO_PROJECTS,
-} from '../data';
-import { PortfolioProject } from '../types';
+
+const CORE_CAPABILITIES = [
+  {
+    number: '01',
+    title: 'Brand Positioning',
+    description:
+      'Build a distinctive brand identity, establish your positioning and create a business people recognize and trust.',
+  },
+  {
+    number: '02',
+    title: 'Online Presence & Infrastructure',
+    description:
+      'Create business platforms that enhance the way your clients experience your brand.',
+  },
+  {
+    number: '03',
+    title: 'Customer Acquisition',
+    description:
+      'Strengthen your visibility, reach qualified audiences and generate meaningful business opportunities.',
+  },
+  {
+    number: '04',
+    title: 'Business Automation',
+    description:
+      'Leverage technology, AI and intelligent systems to simplify operations and support business scalability.',
+  },
+];
+
+const JOURNEY_STAGES = [
+  {
+    number: '01',
+    title: 'Attract.',
+    description:
+      'Reach the right audience through a strong brand presence and targeted marketing.',
+  },
+  {
+    number: '02',
+    title: 'Convert.',
+    description:
+      'Turn interest into enquiries, opportunities and paying customers through effective digital experiences.',
+  },
+  {
+    number: '03',
+    title: 'Retain.',
+    description:
+      'Build lasting customer relationships that encourage engagement, loyalty and repeat business.',
+  },
+];
+
+const AUDIENCE_SEGMENTS = [
+  {
+    number: '01',
+    title: 'Business Owners & Founders',
+    description:
+      'Looking to establish a stronger brand, improve their digital presence and create new opportunities for growth.',
+  },
+  {
+    number: '02',
+    title: 'Entrepreneurs & Startups',
+    description:
+      'Turning ideas into businesses with the right brand identity, digital foundation and growth strategy.',
+  },
+  {
+    number: '03',
+    title: 'Creators & Independent Professionals',
+    description:
+      'Building personal brands, developing intellectual property and creating digital assets they own and control.',
+  },
+];
 
 export const HomePage: React.FC = () => {
   const navigate = useNavigate();
-  const [selectedGalleryCategory, setSelectedGalleryCategory] = useState<string>('All');
-  const [selectedCaseStudyModal, setSelectedCaseStudyModal] = useState<PortfolioProject | null>(null);
-
-  const galleryCategories = [
-    { label: 'All', value: 'All' },
-    { label: 'BUILD.', value: 'Automated Business Platforms' },
-    { label: 'OWN.', value: 'Independent Creator Platforms' },
-    { label: 'CREATE.', value: 'Independent Private Persona' },
-    { label: 'SELL.', value: 'Merchandise & Online Stores' },
-  ];
-
-  const filteredProjects =
-    selectedGalleryCategory === 'All'
-      ? PORTFOLIO_PROJECTS.slice(0, 4)
-      : PORTFOLIO_PROJECTS.filter((p) => p.category === selectedGalleryCategory);
-
   const homeStructuredData = getHomeSchema();
 
   return (
-    <div className="space-y-0 overflow-x-hidden">
+    <div className="space-y-0 overflow-x-hidden bg-[#080808]">
       {/* React Helmet SEO Meta Tags */}
       <SEO
-        title="Aniket Dubey | Founder-First Strategic Business Advisory Partner"
-        description="Founder-first strategic business advisory partner with 10+ years of experience helping founders and growing businesses with strategic consulting, content marketing, and managed IT services."
-        keywords="Founder-First Business Advisory, Strategic Business Advisory Partner, Business Consultant, Strategic Content Marketing, Managed IT Services, Technology Strategy, Durgapur, West Bengal, SME Growth, Aniket Dubey"
+        title="Aniket Dubey | Strategic Business Advisory, Brand Development & Digital Growth"
+        description="Build your brand, grow your business, stay ahead. Aniket Dubey partners with ambitious entrepreneurs, businesses, and creators across brand strategy, digital infrastructure, marketing, and business automation."
+        keywords="Strategic Business Advisory, Brand Development, Digital Growth, Brand Strategy, Digital Presence, Business Enablement, Automation, Marketing, Customer Acquisition, Aniket Dubey"
         canonicalPath="/"
         ogType="website"
         breadcrumbs={[{ name: 'Home', path: '/' }]}
         jsonLd={homeStructuredData}
       />
 
-      {/* Hero Section */}
-      <Hero
-        onBookConsultation={() => navigate('/contact')}
-        onGetInTouch={() => navigate('/contact')}
-      />
+      {/* 1. Hero Section */}
+      <Hero onGetInTouch={() => navigate('/contact')} />
 
-      {/* Founder-First Strategic Advantage Section */}
-      <section className="py-16 sm:py-20 bg-[#080808] relative overflow-hidden border-b border-[#292929]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#D15301]/10 border border-[#D15301]/30 text-[#D15301] text-xs font-semibold uppercase tracking-wider mb-3">
-              <Zap className="w-3.5 h-3.5 text-[#D15301]" />
-              <span>The Founder-First Promise</span>
+      {/* 2. Problem & Positioning Statement */}
+      <section className="py-20 sm:py-24 bg-[#080808] border-b border-[#292929]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="lg:col-span-5">
+              <h2
+                className="text-2xl sm:text-4xl font-extrabold text-[#F5F2ED] tracking-tight leading-[1.18]"
+                style={{ textWrap: 'balance' }}
+              >
+                Your Business Deserves More Than Just an Online Presence.
+              </h2>
             </div>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#F5F2ED] tracking-tight mb-4">
-              What It Means to Have a Founder-First Advisory Partner.
-            </h2>
-            <p className="text-sm sm:text-base text-[#A6A6A6] leading-relaxed">
-              Traditional consultancies sell hourly retainers and academic slides. A founder-first partner sits in your corner — protecting your bandwidth, aligning commercial strategy with technical capability, and providing radical operational candor.
-            </p>
-          </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-            {FOUNDER_FIRST_ADVANTAGES.map((adv, idx) => {
-              const icons = [ShieldCheck, Compass, Layers, Target];
-              const IconComp = icons[idx % icons.length];
-              return (
-                <div
-                  key={idx}
-                  className="bg-[#121212] hover:bg-[#171717] border border-[#292929] hover:border-[#D15301]/40 rounded-2xl p-5 sm:p-6 transition-all duration-300 group flex flex-col justify-between shadow-lg hover:shadow-[#D15301]/10"
-                >
-                  <div>
-                    <div className="w-12 h-12 rounded-xl bg-[#080808] border border-[#292929] flex items-center justify-center text-[#D15301] mb-5 group-hover:scale-110 transition-transform">
-                      <IconComp className="w-6 h-6" />
-                    </div>
-                    <span className="text-xs font-semibold text-[#D15301] block mb-1">
-                      {adv.tagline}
-                    </span>
-                    <h3 className="text-base sm:text-lg font-bold text-[#F5F2ED] mb-2">
-                      {adv.title}
-                    </h3>
-                    <p className="text-xs text-[#A6A6A6] leading-relaxed">
-                      {adv.description}
-                    </p>
-                  </div>
-                </div>
-              );
-            })}
+            <div className="lg:col-span-7 space-y-5 text-base sm:text-lg text-[#A6A6A6] leading-relaxed max-w-2xl">
+              <p>
+                In today&apos;s competitive digital landscape, getting noticed is only the beginning.
+              </p>
+              <p>
+                Businesses are constantly trying to attract the right audience, convert potential customers and build relationships that drive repeat business.
+              </p>
+              <p>
+                At the same time, business owners are spending valuable time navigating technology, experimenting with AI tools and managing multiple digital platforms.
+              </p>
+              <div className="pt-4 border-t border-[#292929] space-y-2">
+                <p className="text-[#F5F2ED] font-semibold">
+                  The challenge isn&apos;t simply getting online. It&apos;s making your online presence work for your business.
+                </p>
+                <p className="text-[#D15301] font-bold">
+                  That&apos;s where I come in.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Personal Advisory Principles / Manifesto */}
-      <section className="py-16 sm:py-20 bg-[#080808] border-b border-[#292929]">
+      {/* 3. Four Essential Capabilities */}
+      <section className="py-20 sm:py-24 bg-[#080808] border-b border-[#292929]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#D15301] mb-2 block">
-              Advisory Philosophy
-            </span>
-            <h2 className="text-2xl sm:text-4xl font-extrabold text-[#F5F2ED] tracking-tight mb-4">
-              How I Think & Advise
+          <div className="max-w-3xl mb-12 sm:mb-14">
+            <h2
+              className="text-2xl sm:text-4xl font-extrabold text-[#F5F2ED] tracking-tight leading-[1.18] mb-4"
+              style={{ textWrap: 'balance' }}
+            >
+              A Strategic Partner for Your Business Growth.
             </h2>
-            <p className="text-sm sm:text-base text-[#A6A6A6] leading-relaxed">
-              Consulting is only as valuable as its real-world implementation. Here are the core convictions that anchor every client engagement I undertake.
+            <p className="text-base text-[#A6A6A6] leading-relaxed">
+              I bring together four essential capabilities to help businesses establish, strengthen and scale their presence.
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-            {PERSONAL_MANIFESTO.map((item, idx) => (
+          <div className="grid sm:grid-cols-2 gap-6 lg:gap-7">
+            {CORE_CAPABILITIES.map((capability) => (
               <div
-                key={idx}
-                className="bg-[#121212] border border-[#292929] hover:border-[#D15301]/40 rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 group shadow-lg"
+                key={capability.number}
+                className="bg-[#121212] border border-[#292929] hover:border-[#D15301]/40 rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200"
               >
                 <div>
-                  <div className="w-10 h-10 rounded-xl bg-[#080808] border border-[#292929] flex items-center justify-center text-[#D15301] mb-4 font-bold text-sm group-hover:scale-105 transition-transform">
-                    0{idx + 1}
-                  </div>
-                  <h3 className="text-base font-bold text-[#F5F2ED] mb-1">{item.principle}</h3>
-                  <span className="text-xs font-semibold text-[#D15301] block mb-3">{item.tagline}</span>
-                  <p className="text-xs text-[#A6A6A6] leading-relaxed">
-                    {item.description}
+                  <span className="text-xs font-mono tabular-nums font-semibold text-[#D15301] block mb-4">
+                    {capability.number}
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-bold text-[#F5F2ED] mb-3 leading-snug">
+                    {capability.title}
+                  </h3>
+                  <p className="text-sm sm:text-[15px] text-[#A6A6A6] leading-relaxed">
+                    {capability.description}
                   </p>
                 </div>
               </div>
             ))}
           </div>
+
+          <div className="mt-10 sm:mt-12">
+            <Link
+              to="/capabilities"
+              id="home-explore-all-capabilities"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-[#121212] hover:bg-[#1a1a1a] text-[#F5F2ED] hover:text-white border border-[#292929] hover:border-[#D15301]/50 rounded-xl text-sm font-semibold transition-colors duration-200 min-h-[44px] whitespace-nowrap"
+            >
+              <span>Explore All Capabilities</span>
+              <ArrowRight className="w-4 h-4 text-[#D15301] shrink-0" />
+            </Link>
+          </div>
         </div>
       </section>
 
-      {/* Media Gallery & Case Study Spotlight Section */}
-      <section
-        id="media-gallery"
-        className="py-16 sm:py-24 bg-[#080808] border-b border-[#292929] relative"
-      >
+      {/* 4. Customer Journey Sequence */}
+      <section className="py-20 sm:py-24 bg-[#080808] border-b border-[#292929]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#D15301]/10 border border-[#D15301]/30 text-[#D15301] text-xs font-bold uppercase tracking-wider mb-3">
-                <Briefcase className="w-3.5 h-3.5 text-[#D15301]" />
-                <span>Media Gallery & Proof of Work</span>
+          <div className="max-w-3xl mb-12 sm:mb-14">
+            <h2
+              className="text-2xl sm:text-4xl font-extrabold text-[#F5F2ED] tracking-tight leading-[1.18] mb-4"
+              style={{ textWrap: 'balance' }}
+            >
+              Growth Is More Than Getting Traffic.
+            </h2>
+            <p className="text-base text-[#A6A6A6] leading-relaxed">
+              A successful digital strategy connects every stage of the customer journey.
+            </p>
+          </div>
+
+          <div className="border-y border-[#292929] divide-y md:divide-y-0 md:divide-x divide-[#292929] grid md:grid-cols-3">
+            {JOURNEY_STAGES.map((stage) => (
+              <div
+                key={stage.number}
+                className="py-8 md:py-10 md:px-8 first:md:pl-0 last:md:pr-0 space-y-3"
+              >
+                <span className="text-xs font-mono tabular-nums font-semibold text-[#D15301] block">
+                  {stage.number}
+                </span>
+                <h3 className="text-2xl font-extrabold text-[#F5F2ED] tracking-tight">
+                  {stage.title}
+                </h3>
+                <p className="text-sm sm:text-[15px] text-[#A6A6A6] leading-relaxed">
+                  {stage.description}
+                </p>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-[#F5F2ED] tracking-tight">
-                Case Studies & Practice Highlights.
+            ))}
+          </div>
+
+          <p className="mt-8 text-base sm:text-lg font-semibold text-[#F5F2ED] max-w-3xl">
+            Every element should work together towards one objective: growing your business.
+          </p>
+        </div>
+      </section>
+
+      {/* 5. Practical Approach */}
+      <section className="py-20 sm:py-24 bg-[#080808] border-b border-[#292929]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+            <div className="lg:col-span-5">
+              <h2
+                className="text-2xl sm:text-4xl font-extrabold text-[#F5F2ED] tracking-tight leading-[1.18]"
+                style={{ textWrap: 'balance' }}
+              >
+                Focus on What You Do Best. I&apos;ll Help With the Rest.
               </h2>
-              <p className="text-xs sm:text-sm text-[#A6A6A6] mt-2 max-w-xl">
-                Build. Own. Create. Sell — Explore how we solve operational, creator, privacy-first AI persona, and brand commerce challenges.
+            </div>
+
+            <div className="lg:col-span-7 space-y-5 text-base sm:text-lg text-[#A6A6A6] leading-relaxed max-w-2xl">
+              <p>
+                You started your business to build something meaningful, not to spend your days figuring out technology, managing digital platforms or keeping up with every emerging tool.
+              </p>
+              <p>
+                My approach is to understand your business first, identify what needs to be improved and bring together the right strategy, resources and technology to move things forward.
+              </p>
+              <p className="pt-4 border-t border-[#292929] text-[#F5F2ED] font-semibold">
+                No unnecessary complexity. No one-size-fits-all solutions. Just a practical approach aligned with your business goals.
               </p>
             </div>
-
-            {/* Filter Pills */}
-            <div className="flex flex-wrap gap-2">
-              {galleryCategories.map((cat) => (
-                <button
-                  key={cat.value}
-                  onClick={() => setSelectedGalleryCategory(cat.value)}
-                  className={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer min-h-[36px] ${
-                    selectedGalleryCategory === cat.value
-                      ? 'bg-[#D15301] text-white shadow-md shadow-[#D15301]/25 font-bold'
-                      : 'bg-[#121212] text-[#A6A6A6] hover:text-white border border-[#292929] hover:border-[#D15301]/40'
-                  }`}
-                >
-                  {cat.label}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Cards Grid - Symmetrical 2x2 layout for the four case study blocks */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-            {filteredProjects.map((project) => (
-              <div
-                key={project.id}
-                className={`bg-[#121212] hover:bg-[#171717] border border-[#292929] hover:border-[#D15301]/40 rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition-all duration-300 group hover:-translate-y-1 shadow-lg hover:shadow-[#D15301]/10 ${
-                  filteredProjects.length === 1 ? 'md:col-span-2 max-w-2xl mx-auto w-full' : ''
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#080808] border border-[#292929] text-[#D15301]">
-                      {project.tag}
-                    </span>
-                    <span className="text-[11px] text-[#A6A6A6] font-medium">
-                      {project.clientType}
-                    </span>
-                  </div>
-
-                  <h3 className="text-base sm:text-xl font-bold text-[#F5F2ED] mb-1.5 group-hover:text-[#D15301] transition-colors leading-snug">
-                    {project.title}
-                  </h3>
-
-                  <p className="text-xs sm:text-sm font-semibold text-[#D15301] mb-3 leading-snug">
-                    {project.subtitle}
-                  </p>
-
-                  <p className="text-xs sm:text-sm text-[#F5F2ED]/85 leading-relaxed mb-4 whitespace-pre-line line-clamp-4">
-                    {project.solution}
-                  </p>
-
-                  {/* Outcome highlight */}
-                  <div className="p-3.5 rounded-xl bg-[#080808] border border-[#292929] mb-4">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#D15301] block mb-1">
-                      The Outcome
-                    </span>
-                    <p className="text-xs text-[#F5F2ED]/90 leading-relaxed">
-                      {project.outcomeSummary}
-                    </p>
-                    {project.closingStatement && (
-                      <p className="text-xs font-bold text-[#D15301] mt-1.5">
-                        {project.closingStatement}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Pain Points preview bullets */}
-                  <div className="space-y-1.5 pt-3 border-t border-[#292929] mb-5">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#A6A6A6] block mb-1">
-                      Key Pain Points Addressed
-                    </span>
-                    {project.painPoints.slice(0, 3).map((point, idx) => (
-                      <div key={idx} className="flex items-start gap-2 text-xs text-[#A6A6A6]">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#D15301] shrink-0 mt-0.5" />
-                        <span className="leading-snug text-[#F5F2ED]/80">{point}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="pt-4 border-t border-[#292929] flex flex-col gap-2">
-                  <button
-                    onClick={() => setSelectedCaseStudyModal(project)}
-                    className="inline-flex items-center justify-between w-full text-xs font-semibold text-[#F5F2ED] hover:text-[#D15301] transition-colors py-1 cursor-pointer"
-                  >
-                    <span>View Full Case Study Breakdown</span>
-                    <ChevronRight className="w-4 h-4 text-[#D15301]" />
-                  </button>
-                  <Link
-                    to="/capabilities"
-                    className="inline-flex items-center justify-between w-full text-[11px] text-[#A6A6A6] hover:text-[#D15301] transition-colors"
-                  >
-                    <span>Explore practice capabilities</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 text-center">
-            <Link
-              to="/capabilities"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#121212] hover:bg-[#171717] text-[#F5F2ED] hover:text-white border border-[#292929] hover:border-[#D15301]/40 rounded-xl text-xs font-semibold uppercase tracking-wider transition-all min-h-[44px]"
-            >
-              <span>Explore All Advisory Capabilities & Services</span>
-              <ArrowRight className="w-4 h-4 text-[#D15301]" />
-            </Link>
           </div>
         </div>
-
-        {/* Case Study Detail Modal with Dynamic JSON-LD Injection */}
-        {selectedCaseStudyModal && (
-          <>
-            {/* Dynamic Case-Study-Specific JSON-LD Schema & Metadata Injection */}
-            <SEO
-              {...createCaseStudySEOProps(selectedCaseStudyModal, {
-                pagePath: `/#case-study-${selectedCaseStudyModal.id}`,
-              })}
-            />
-
-            <div
-              className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200"
-              role="dialog"
-              aria-modal="true"
-            >
-              <div className="bg-[#080808] border border-[#292929] rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl space-y-6">
-                {/* Header */}
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#121212] border border-[#292929] text-[#D15301]">
-                        {selectedCaseStudyModal.tag}
-                      </span>
-                      <span className="text-xs text-[#A6A6A6] font-medium">
-                        {selectedCaseStudyModal.clientType}
-                      </span>
-                    </div>
-                    <h3 className="text-xl sm:text-2xl font-bold text-[#F5F2ED] leading-snug">
-                      {selectedCaseStudyModal.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm font-semibold text-[#D15301] mt-1">
-                      {selectedCaseStudyModal.subtitle}
-                    </p>
-                  </div>
-                  <button
-                    onClick={() => setSelectedCaseStudyModal(null)}
-                    className="text-[#A6A6A6] hover:text-white p-1 rounded-lg bg-[#121212] border border-[#292929] hover:bg-[#171717] text-sm cursor-pointer shrink-0"
-                    aria-label="Close dialog"
-                  >
-                    ✕
-                  </button>
-                </div>
-
-                {/* Content */}
-                <div className="space-y-5 text-xs sm:text-sm">
-                  <div>
-                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#D15301] mb-1.5">
-                      The Challenge
-                    </h4>
-                    <p className="text-[#A6A6A6] leading-relaxed whitespace-pre-line">
-                      {selectedCaseStudyModal.challenge}
-                    </p>
-                  </div>
-
-                  <div>
-                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#D15301] mb-2">
-                      The Pain Points
-                    </h4>
-                    <div className="space-y-2">
-                      {selectedCaseStudyModal.painPoints.map((point, idx) => (
-                        <div key={idx} className="flex items-start gap-2 text-[#F5F2ED]/85">
-                          <CheckCircle2 className="w-4 h-4 text-[#D15301] shrink-0 mt-0.5" />
-                          <span>{point}</span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-[#121212] border border-[#292929]">
-                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#D15301] mb-1.5">
-                      The Opportunity
-                    </h4>
-                    <p className="text-[#F5F2ED]/90 leading-relaxed">
-                      {selectedCaseStudyModal.opportunity}
-                    </p>
-                  </div>
-
-                  <div>
-                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#D15301] mb-1.5">
-                      How We Help
-                    </h4>
-                    <p className="text-[#F5F2ED]/90 leading-relaxed whitespace-pre-line">
-                      {selectedCaseStudyModal.solution}
-                    </p>
-                  </div>
-
-                  <div className="p-4 rounded-xl bg-[#D15301]/10 border border-[#D15301]/30">
-                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#D15301] mb-1.5">
-                      The Outcome
-                    </h4>
-                    <p className="text-[#F5F2ED] leading-relaxed">
-                      {selectedCaseStudyModal.outcomeSummary}
-                    </p>
-                    {selectedCaseStudyModal.closingStatement && (
-                      <p className="text-sm font-extrabold text-[#D15301] mt-2">
-                        {selectedCaseStudyModal.closingStatement}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <h4 className="text-[11px] font-bold uppercase tracking-wider text-[#D15301] mb-2">
-                      Core Focus Areas
-                    </h4>
-                    <div className="flex flex-wrap gap-2">
-                      {selectedCaseStudyModal.toolsAndFrameworks.map((tool, idx) => (
-                        <span
-                          key={idx}
-                          className="px-2.5 py-1 rounded-md bg-[#121212] border border-[#292929] text-[11px] text-[#A6A6A6]"
-                        >
-                          {tool}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Actions */}
-                <div className="pt-4 border-t border-[#292929] flex flex-col sm:flex-row items-center justify-between gap-3">
-                  <button
-                    onClick={() => setSelectedCaseStudyModal(null)}
-                    className="w-full sm:w-auto px-4 py-2 text-xs font-medium text-[#A6A6A6] hover:text-[#F5F2ED] bg-[#121212] border border-[#292929] hover:bg-[#171717] rounded-lg cursor-pointer"
-                  >
-                    Close Case Study
-                  </button>
-                  <button
-                    onClick={() => {
-                      setSelectedCaseStudyModal(null);
-                      navigate('/contact');
-                    }}
-                    className="w-full sm:w-auto px-4 py-2 text-xs font-bold uppercase tracking-wider text-white bg-[#D15301] hover:bg-[#B94700] active:scale-95 rounded-lg cursor-pointer shadow-md shadow-[#D15301]/25"
-                  >
-                    Schedule Consultation for Similar Growth
-                  </button>
-                </div>
-              </div>
-            </div>
-          </>
-        )}
       </section>
 
-      {/* Core Practice Areas Overview */}
-      <section className="py-16 sm:py-20 bg-[#080808] border-b border-[#292929]">
+      {/* 6. Who I Work With */}
+      <section className="py-20 sm:py-24 bg-[#080808] border-b border-[#292929]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-            <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#D15301] mb-2 block">
-                Build. Own. Create. Sell
-              </span>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-[#F5F2ED] tracking-tight">How I Can Support Your Business</h2>
-            </div>
-            <Link
-              to="/capabilities"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-[#D15301] hover:text-[#B94700] transition-colors"
+          <div className="max-w-3xl mb-12">
+            <h2
+              className="text-2xl sm:text-4xl font-extrabold text-[#F5F2ED] tracking-tight leading-[1.18]"
+              style={{ textWrap: 'balance' }}
             >
-              <span>Explore Detailed Scope & Deliverables</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+              Who I Work With
+            </h2>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-            {SERVICES.map((s) => (
+          <div className="divide-y divide-[#292929] border-y border-[#292929]">
+            {AUDIENCE_SEGMENTS.map((segment) => (
               <div
-                key={s.id}
-                className="bg-[#121212] border border-[#292929] hover:border-[#D15301]/40 rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition-all shadow-lg"
+                key={segment.number}
+                className="py-7 sm:py-9 grid md:grid-cols-12 gap-3 md:gap-8 items-baseline"
               >
-                <div>
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-[#D15301] px-2 py-0.5 rounded-full bg-[#080808] border border-[#292929] inline-block mb-3">
-                    {s.tag}
+                <div className="md:col-span-5 flex items-baseline gap-4">
+                  <span className="text-xs font-mono tabular-nums font-semibold text-[#D15301] shrink-0">
+                    {segment.number}
                   </span>
-                  <h3 className="text-base sm:text-lg font-bold text-[#F5F2ED] mb-1">{s.title}</h3>
-                  <p className="text-xs text-[#A6A6A6] mb-4">{s.subtitle}</p>
-                  <p className="text-xs text-[#A6A6A6] leading-relaxed line-clamp-3 mb-4">
-                    {s.description}
-                  </p>
+                  <h3 className="text-lg sm:text-xl font-bold text-[#F5F2ED]">
+                    {segment.title}
+                  </h3>
                 </div>
-                <Link
-                  to="/capabilities"
-                  className="text-xs font-semibold text-[#D15301] hover:text-[#B94700] inline-flex items-center gap-1 pt-3 border-t border-[#292929] min-h-[36px]"
-                >
-                  <span>Learn more</span>
-                  <ArrowRight className="w-3 h-3" />
-                </Link>
+                <p className="md:col-span-7 text-sm sm:text-base text-[#A6A6A6] leading-relaxed md:pl-0 pl-8">
+                  {segment.description}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Personal Engagement Call to Action Banner */}
-      <section className="py-14 sm:py-16 bg-gradient-to-r from-[#121212] via-[#642E02]/30 to-[#121212] border-y border-[#292929] relative overflow-hidden shadow-2xl">
-        <div className="absolute inset-0 bg-dot-pattern opacity-30 pointer-events-none" />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left relative z-10">
-          <div className="max-w-2xl">
-            <span className="text-xs font-extrabold uppercase tracking-wider text-[#D15301] block mb-1">
-              Direct Advisory With Aniket Dubey
-            </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#F5F2ED]">
-              Ready to untangle operational complexity?
-            </h2>
-            <p className="text-sm text-[#A6A6A6] mt-1">
-              Connect with Aniket for a focused discovery conversation regarding Automated Business Platforms, Independent Creator Platforms, Independent Private Persona, or Merchandise &amp; Online Stores.
-            </p>
-          </div>
-          <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full sm:w-auto">
-            <Link
-              to="/capabilities"
-              className="w-full sm:w-auto px-5 py-3.5 bg-transparent hover:bg-[#D15301] text-[#D15301] hover:text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all border border-[#D15301] text-center min-h-[44px] flex items-center justify-center shadow-md shadow-black/40"
-            >
-              Explore Capabilities
-            </Link>
-            <a
-              href={CONSULTANT_INFO.bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto px-6 py-3.5 bg-[#D15301] hover:bg-[#B94700] active:scale-95 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg shadow-[#D15301]/25 inline-flex items-center justify-center gap-2 text-center min-h-[44px]"
-            >
-              <span>Book Consultation</span>
-              <ArrowRight className="w-4 h-4" />
-            </a>
-          </div>
+      {/* 7. Closing Call to Action */}
+      <section className="py-20 sm:py-24 bg-gradient-to-r from-[#121212] via-[#642E02]/25 to-[#121212] border-b border-[#292929] relative overflow-hidden">
+        <div className="absolute inset-0 bg-dot-pattern opacity-25 pointer-events-none" />
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+          <h2
+            className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#F5F2ED] tracking-tight leading-[1.14] mb-5"
+            style={{ textWrap: 'balance' }}
+          >
+            Let&apos;s Build Something That Grows.
+          </h2>
+          <p className="text-base sm:text-lg text-[#A6A6A6] leading-relaxed max-w-2xl mx-auto mb-6">
+            Whether you&apos;re starting something new, looking to strengthen an established business or exploring new growth opportunities, let&apos;s discuss how the right strategy and technology can help you move forward.
+          </p>
+          <p className="text-sm sm:text-base font-bold text-[#D15301] mb-9">
+            Your vision. Your business. A smarter way to grow.
+          </p>
+          <Link
+            to="/contact"
+            id="home-final-lets-talk-cta"
+            className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-[#D15301] hover:bg-[#B94700] active:scale-[0.98] text-white font-bold text-sm rounded-xl transition-all duration-200 shadow-lg shadow-[#D15301]/25 min-h-[46px] whitespace-nowrap"
+          >
+            <span>Let&apos;s Talk About Your Business</span>
+            <ArrowRight className="w-4 h-4 shrink-0" />
+          </Link>
         </div>
       </section>
     </div>
