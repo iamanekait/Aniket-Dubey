@@ -218,7 +218,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
           </p>
 
           <p className="text-[11px] text-[#A6A6A6]/70 max-w-2xl mx-auto">
-            © {new Date().getFullYear()} Aniket Dubey. All rights reserved. Build a recognizable brand. Attract the right customers. Grow your business with the right strategy and technology. Durgapur, West Bengal, India.
+            © 2027 Aniket Dubey. All rights reserved. Build a recognizable brand. Attract the right customers. Grow your business with the right strategy and technology. Durgapur, West Bengal, India.
           </p>
         </div>
       </div>
