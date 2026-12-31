@@ -1,8 +1,8 @@
 User-agent: *
 
-# Allow crawling of all public website pages
+# Allow crawling of all public website pages and AI search crawlers
 Allow: /
+Disallow: /api/
 
-# Sitemap location
+# Canonical sitemap location
 Sitemap: https://aniketdubey.com/sitemap.xml
-Sitemap: https://www.aniketdubey.com/sitemap.xml

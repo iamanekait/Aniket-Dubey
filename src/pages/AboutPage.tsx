@@ -40,9 +40,9 @@ export const AboutPage: React.FC = () => {
     <div className="bg-[#080808] overflow-x-hidden">
       {/* React Helmet SEO Meta Tags */}
       <SEO
-        title="About Aniket Dubey | Business Growth Begins With the Right Thinking"
-        description="About Aniket Dubey — bringing business thinking, creative direction, and technology together to help entrepreneurs, business owners, and creators build recognizable brands and sustainable growth."
-        keywords="About Aniket Dubey, Business Advisory, Brand Positioning, Digital Growth, Business Strategy, Technology Enablement"
+        title="About Aniket Dubey | Business Growth & Digital Advisory"
+        description="Meet Aniket Dubey, a strategic partner helping entrepreneurs, founders, and creators build recognizable brands, digital presence, and sustainable growth."
+        keywords="About Aniket Dubey, Business Growth Consultant, Digital Business Consultant, Brand Positioning, AI Advisory, Strategic Business Partner, West Bengal, India, United States, Canada"
         canonicalPath="/about"
         ogType="profile"
         breadcrumbs={[
@@ -58,6 +58,8 @@ export const AboutPage: React.FC = () => {
           <img
             src={heroAboutBg}
             alt="Executive Advisory Office & Strategy Boardroom"
+            fetchPriority="high"
+            decoding="async"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover object-center opacity-55 scale-105 transition-opacity duration-700"
           />

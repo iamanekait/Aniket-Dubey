@@ -12,6 +12,36 @@ export const BASE_URL = 'https://aniketdubey.com';
 export const LOGO_URL =
   'https://xd92d5z735f07l9p.public.blob.vercel-storage.com/Create_logo_for_business_consultant_2K_20260914094451.jpeg';
 
+export const SERVED_AREAS = [
+  { '@type': 'Country', name: 'United States' },
+  { '@type': 'Country', name: 'Canada' },
+  { '@type': 'Country', name: 'India' },
+  { '@type': 'AdministrativeArea', name: 'West Bengal' },
+];
+
+const LIVE_CAPABILITIES = [
+  {
+    name: 'Brand Positioning',
+    description:
+      'Build a brand that stands out, communicates your value and earns recognition through brand positioning, identity, corporate branding, and creative direction.',
+  },
+  {
+    name: 'Online Presence & Infrastructure',
+    description:
+      'Create a digital ecosystem with business websites, ecommerce platforms, digital experiences, and business systems that support your objectives.',
+  },
+  {
+    name: 'Customer Acquisition',
+    description:
+      'Develop strategies that strengthen online visibility, attract qualified audiences, generate enquiries, and create opportunities for customer acquisition.',
+  },
+  {
+    name: 'Business Automation',
+    description:
+      'Explore AI integration, workflow automation, and intelligent digital solutions that simplify processes, improve efficiency, and reduce operational complexity.',
+  },
+];
+
 /**
  * Verified Person Schema representing Aniket Dubey.
  * Uses only authentic information from visible site content.
@@ -23,7 +53,7 @@ export const PERSON_SCHEMA = {
   alternateName: ['Aniket Dubey Consulting', 'Dubey Conglomerate'],
   jobTitle: 'Founder-First Strategic Business Advisory Partner & Independent IT Contractor',
   description:
-    'A founder-first strategic business advisory partner with 10+ years of experience helping founders and growing businesses with business consulting, strategic content marketing, and managed IT services.',
+    'A strategic business advisory partner with 10+ years of experience helping entrepreneurs, businesses, and creators across Brand Positioning, Online Presence & Infrastructure, Customer Acquisition, and Business Automation.',
   url: BASE_URL,
   image: LOGO_URL,
   telephone: CONSULTANT_INFO.phone,
@@ -41,11 +71,12 @@ export const PERSON_SCHEMA = {
     CONSULTANT_INFO.instagram,
   ],
   knowsAbout: [
-    'Automated Business Platforms',
-    'Independent Creator Platforms',
-    'Independent Private Persona',
-    'Merchandise & Online Stores',
-    'Founder-First Business Advisory',
+    'Brand Positioning',
+    'Online Presence & Infrastructure',
+    'Customer Acquisition',
+    'Business Automation',
+    'AI Advisory & Integration',
+    'Digital Growth Strategy',
     'Strategic Business Consulting',
     'Global Brand Scaling',
   ],
@@ -83,9 +114,9 @@ export const getHomeSchema = () => ({
       '@type': 'ProfilePage',
       '@id': `${BASE_URL}/#profilepage`,
       url: BASE_URL,
-      name: 'Aniket Dubey | Founder-First Strategic Business Advisory Partner',
+      name: 'Aniket Dubey | Strategic Business Advisory & Digital Growth',
       description:
-        'Founder-first strategic business advisory partner with 10+ years of experience helping founders and growing businesses with strategic consulting, content marketing, and managed IT services.',
+        'Build a recognizable brand, attract qualified customers, and scale with strategy, digital platforms, and AI automation across the US, Canada, and India.',
       isPartOf: {
         '@id': `${BASE_URL}/#website`,
       },
@@ -116,6 +147,13 @@ export const getHomeSchema = () => ({
         postalCode: '713213',
         addressCountry: 'IN',
       },
+      areaServed: SERVED_AREAS,
+      serviceType: [
+        'Brand Positioning',
+        'Online Presence & Infrastructure',
+        'Customer Acquisition',
+        'Business Automation',
+      ],
       priceRange: '$$$',
     },
   ],
@@ -132,9 +170,9 @@ export const getAboutSchema = () => ({
       '@type': 'AboutPage',
       '@id': `${BASE_URL}/about#aboutpage`,
       url: `${BASE_URL}/about`,
-      name: 'About Aniket Dubey | Founder-First Strategic Business Advisory Partner',
+      name: 'About Aniket Dubey | Business Growth & Digital Advisory',
       description:
-        'Meet Aniket Dubey: a founder-first strategic business advisory partner with 10+ years of experience helping founders untangle operational friction and build resilient, scalable businesses.',
+        'Meet Aniket Dubey, a strategic partner helping entrepreneurs, founders, and creators build recognizable brands, digital presence, and sustainable growth.',
       isPartOf: {
         '@id': `${BASE_URL}/#website`,
       },
@@ -147,18 +185,18 @@ export const getAboutSchema = () => ({
 });
 
 /**
- * Services / Capabilities Page Schema
+ * Capabilities Page Schema (canonical URL: /capabilities)
  */
 export const getServicesSchema = () => ({
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'ItemPage',
-      '@id': `${BASE_URL}/services#itempage`,
-      url: `${BASE_URL}/services`,
-      name: 'Capabilities & Services | Aniket Dubey | Founder-First Advisory Partner',
+      '@id': `${BASE_URL}/capabilities#itempage`,
+      url: `${BASE_URL}/capabilities`,
+      name: 'Capabilities | Brand, Digital Infrastructure & AI Automation',
       description:
-        'Build. Own. Create. Sell — Explore Automated Business Platforms, Independent Creator Platforms, Independent Private Persona, and Merchandise & Online Stores.',
+        'Explore four connected capabilities: Brand Positioning, Online Presence & Infrastructure, Customer Acquisition, and Business Automation for scalable growth.',
       isPartOf: {
         '@id': `${BASE_URL}/#website`,
       },
@@ -167,22 +205,23 @@ export const getServicesSchema = () => ({
       },
       mainEntity: {
         '@type': 'Service',
-        '@id': `${BASE_URL}/services#service`,
-        name: 'Build. Own. Create. Sell — Automated Business Platforms, Independent Creator Platforms, Independent Private Persona & Merchandise & Online Stores',
+        '@id': `${BASE_URL}/capabilities#service`,
+        name: 'Business Growth, Brand Positioning, Digital Infrastructure & AI Automation',
         provider: {
           '@id': `${BASE_URL}/#person`,
         },
-        serviceType: 'Digital Platforms, Creator Ecosystems, AI Personas & Brand Commerce',
+        areaServed: SERVED_AREAS,
+        serviceType: 'Brand Positioning, Online Presence & Infrastructure, Customer Acquisition & Business Automation',
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
-          name: 'Consulting Capabilities & Services',
-          itemListElement: SERVICES.map((service, index) => ({
+          name: 'Core Business Growth Capabilities',
+          itemListElement: LIVE_CAPABILITIES.map((capability, index) => ({
             '@type': 'Offer',
             position: index + 1,
             itemOffered: {
               '@type': 'Service',
-              name: service.title,
-              description: service.description,
+              name: capability.name,
+              description: capability.description,
             },
           })),
         },
@@ -285,22 +324,23 @@ export const getContactSchema = () => ({
       '@type': 'ContactPage',
       '@id': `${BASE_URL}/contact#contactpage`,
       url: `${BASE_URL}/contact`,
-      name: 'Contact & Advisory Enquiry | Aniket Dubey | Business Consultant',
+      name: 'Contact Aniket Dubey | Business Growth & AI Advisory Enquiry',
       description:
-        'Schedule a 1-on-1 strategic consultation with Aniket Dubey in Durgapur, West Bengal. Discuss business growth, content marketing, or managed IT services for your organization.',
+        'Start a conversation about your business goals, brand strategy, digital platforms, or AI automation. Remote advisory for US, Canada, and India.',
       isPartOf: {
         '@id': `${BASE_URL}/#website`,
       },
       mainEntity: {
         '@type': 'ProfessionalService',
-        '@id': `${BASE_URL}/contact#business`,
-        name: 'Aniket Dubey - Business Advisory',
-        url: `${BASE_URL}/contact`,
+        '@id': `${BASE_URL}/#business`,
+        name: 'Aniket Dubey - Strategic Business Advisory',
+        url: BASE_URL,
         telephone: CONSULTANT_INFO.phone,
         email: CONSULTANT_INFO.email,
         founder: {
           '@id': `${BASE_URL}/#person`,
         },
+        areaServed: SERVED_AREAS,
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Road No. 36, Uttarpally, Benachity',
@@ -376,24 +416,7 @@ export const getServiceDetailSchema = (
         provider: {
           '@id': `${BASE_URL}/#person`,
         },
-        areaServed: [
-          {
-            '@type': 'Country',
-            name: 'India',
-          },
-          {
-            '@type': 'AdministrativeArea',
-            name: 'West Bengal',
-          },
-          {
-            '@type': 'Country',
-            name: 'United States',
-          },
-          {
-            '@type': 'Country',
-            name: 'Worldwide',
-          },
-        ],
+        areaServed: SERVED_AREAS,
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: `${service.title} Deliverables`,

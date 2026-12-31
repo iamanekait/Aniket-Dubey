@@ -82,9 +82,9 @@ export const HomePage: React.FC = () => {
     <div className="space-y-0 overflow-x-hidden bg-[#080808]">
       {/* React Helmet SEO Meta Tags */}
       <SEO
-        title="Aniket Dubey | Strategic Business Advisory, Brand Development & Digital Growth"
-        description="Build your brand, grow your business, stay ahead. Aniket Dubey partners with ambitious entrepreneurs, businesses, and creators across brand strategy, digital infrastructure, marketing, and business automation."
-        keywords="Strategic Business Advisory, Brand Development, Digital Growth, Brand Strategy, Digital Presence, Business Enablement, Automation, Marketing, Customer Acquisition, Aniket Dubey"
+        title="Aniket Dubey | Strategic Business Advisory & Digital Growth"
+        description="Build a recognizable brand, attract qualified customers, and scale with strategy, digital platforms, and AI automation across the US, Canada, and India."
+        keywords="Strategic Business Advisory, Business Growth Consultant, Digital Growth Consultant, Brand Positioning, Online Presence & Infrastructure, Customer Acquisition, Business Automation, AI Advisory, AI Integration, Aniket Dubey"
         canonicalPath="/"
         ogType="website"
         breadcrumbs={[{ name: 'Home', path: '/' }]}

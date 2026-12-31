@@ -28,6 +28,18 @@ app.use((req: Request, res: Response, next: NextFunction) => {
       "default-src 'self'; script-src 'self' 'sha256-HIM3Gv3HQs5H9VMfVcV6ckVBhUDafiw+6kBoNbov+GM=' 'sha256-1jC7EKJ9cWjRJ5Kopl+3BpxMn9lP7JtkiBYYirOhOdI=' https://www.clarity.ms https://*.clarity.ms https://www.googletagmanager.com https://tagmanager.google.com https://cct.google https://www.google-analytics.com https://ssl.google-analytics.com https://www.google.com https://www.googleadservices.com https://pagead2.googlesyndication.com; style-src 'self' https://fonts.googleapis.com https://tagmanager.google.com 'unsafe-inline'; style-src-elem 'self' https://fonts.googleapis.com https://tagmanager.google.com 'unsafe-inline'; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' https://xd92d5z735f07l9p.public.blob.vercel-storage.com https://www.clarity.ms https://*.clarity.ms https://c.bing.com https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://*.g.doubleclick.net https://www.google.com https://*.google.com https://www.googleadservices.com https://pagead2.googlesyndication.com https://fonts.gstatic.com data: blob:; media-src 'self' https://xd92d5z735f07l9p.public.blob.vercel-storage.com; connect-src 'self' https://aniketdubey.com https://www.aniketdubey.com https://www.clarity.ms https://*.clarity.ms https://c.bing.com https://www.googletagmanager.com https://*.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net https://*.g.doubleclick.net https://www.google.com https://*.google.com https://cct.google https://adservice.google.com https://pagead2.googlesyndication.com https://www.googleadservices.com https://tagmanager.google.com; frame-src 'self' https://www.googletagmanager.com https://tagmanager.google.com https://td.doubleclick.net https://bid.g.doubleclick.net; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
     );
   }
+  const host = (req.headers.host || "").toLowerCase();
+  const isNonProdHost =
+    process.env.NODE_ENV !== "production" ||
+    process.env.VERCEL_ENV === "preview" ||
+    host.endsWith(".run.app") ||
+    host.startsWith("localhost") ||
+    host.startsWith("127.0.0.1");
+
+  if (isNonProdHost) {
+    res.setHeader("X-Robots-Tag", "noindex, nofollow");
+  }
+
   next();
 });
 
@@ -48,12 +60,12 @@ app.use((err: any, _req: Request, res: Response, next: NextFunction) => {
 // Robots and Sitemap routes
 const ROBOTS_CONTENT = `User-agent: *
 
-# Allow crawling of all public website pages
+# Allow crawling of all public website pages and AI search crawlers
 Allow: /
+Disallow: /api/
 
-# Sitemap location
+# Canonical sitemap location
 Sitemap: https://aniketdubey.com/sitemap.xml
-Sitemap: https://www.aniketdubey.com/sitemap.xml
 `;
 
 app.get(["/robots.txt", "/robots.text"], (_req, res) => {

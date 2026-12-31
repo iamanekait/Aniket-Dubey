@@ -24,8 +24,8 @@ export const RecognitionPage: React.FC = () => {
     <div className="pb-20 bg-[#080808] text-[#F5F2ED] min-h-screen">
       {/* React Helmet SEO Meta Tags */}
       <SEO
-        title="Recognition & Felicitation | Aniket Dubey - Technext Technosoft Pvt. Ltd."
-        description="Corporate recognition of Aniket Dubey by Technext Technosoft Pvt. Ltd. for scaling their global brand iWebNext for over 10 years as an Independent IT Contractor & Business Advisory Partner."
+        title="Recognition & Milestones | Aniket Dubey — 10+ Years Scaling"
+        description="Felicitated by Technext Technosoft Pvt. Ltd. for 10+ years of scaling iWebNext globally as an Independent IT Contractor and Business Advisory Partner."
         keywords="Recognition, Aniket Dubey, Felicitation, Technext Technosoft Pvt Ltd, iWebNext, Global Brand Scaling, 10 Years Experience, Independent IT Contractor, Business Advisory Partner"
         canonicalPath="/recognition"
         ogType="website"
@@ -43,6 +43,8 @@ export const RecognitionPage: React.FC = () => {
           <img
             src={heroRecognitionBg}
             alt="Corporate Felicitation Ceremony and Global Brand Milestone Stage"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-center opacity-60 scale-105 transition-opacity duration-700"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/80 via-[#080808]/60 to-[#080808]" />

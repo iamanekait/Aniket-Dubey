@@ -24,9 +24,9 @@ export const ContactPage: React.FC<ContactPageProps> = ({ formData, setFormData 
     <div className="pb-20 bg-[#080808]">
       {/* React Helmet SEO Meta Tags (includes ContactPage + FAQPage JSON-LD schema) */}
       <SEO
-        title="Contact & Advisory Enquiry | Aniket Dubey | Business Consultant"
-        description="Schedule a 1-on-1 strategic consultation with Aniket Dubey in Durgapur, West Bengal. Discuss business growth, content marketing, or managed IT services for your organization."
-        keywords="Contact Business Consultant, Book Consultation, Schedule Advisory Session, Consulting FAQ, Aniket Dubey Contact, Durgapur Business Office, Phone +91 9932979875"
+        title="Contact Aniket Dubey | Business Growth & AI Advisory Enquiry"
+        description="Start a conversation about your business goals, brand strategy, digital platforms, or AI automation. Remote advisory for US, Canada, and India."
+        keywords="Contact Aniket Dubey, Business Growth Consultation, AI Consultation for Small Business, Durgapur Business Consultant, West Bengal, Book Consultation, Strategic Advisory Enquiry"
         canonicalPath="/contact"
         ogType="website"
         breadcrumbs={[
@@ -43,6 +43,8 @@ export const ContactPage: React.FC<ContactPageProps> = ({ formData, setFormData 
           <img
             src={heroContactBg}
             alt="Executive Advisory Lounge & Private Consultation Suite"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-center opacity-65 scale-105 transition-opacity duration-700"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-[#080808]/80 via-[#080808]/60 to-[#080808]" />

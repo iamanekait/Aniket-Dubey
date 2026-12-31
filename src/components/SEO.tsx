@@ -65,7 +65,7 @@ export interface SEOProps {
 }
 
 const DEFAULT_KEYWORDS =
-  'Founder-First Business Advisory, Strategic Business Advisory Partner, Business Consultant in Durgapur, Business Consulting, Business Growth Consultant, Strategic Content Marketing, Managed IT Services, Technology Strategy, SME Growth, Operational Optimization, Tech Modernization, West Bengal, Aniket Dubey, Dubey Conglomerate';
+  'Strategic Business Advisory, Business Growth Consultant, Digital Growth Consultant, Brand Positioning, Online Presence & Infrastructure, Customer Acquisition, Business Automation, AI Advisory, AI Integration, Aniket Dubey, Dubey Conglomerate, India, United States, Canada';
 
 /**
  * Builds Schema.org BreadcrumbList JSON-LD structure from breadcrumb items.
@@ -138,7 +138,9 @@ export const SEO: React.FC<SEOProps> = ({
     targetCanonicalUrl = canonicalUrl;
   } else {
     const targetPath = canonicalPath !== undefined ? canonicalPath : activePathname;
-    const cleanPath = targetPath.startsWith('/') ? targetPath : `/${targetPath}`;
+    const withLeadingSlash = targetPath.startsWith('/') ? targetPath : `/${targetPath}`;
+    const cleanPath =
+      withLeadingSlash.length > 1 ? withLeadingSlash.replace(/\/+$/, '') : withLeadingSlash;
     targetCanonicalUrl = cleanPath === '/' ? `${BASE_URL}/` : `${BASE_URL}${cleanPath}`;
   }
 
@@ -161,12 +163,13 @@ export const SEO: React.FC<SEOProps> = ({
       <meta name="author" content={author} />
       <meta name="robots" content={robotsDirectives} />
       <meta name="googlebot" content={robotsDirectives} />
+      <meta name="bingbot" content={robotsDirectives} />
 
       {/* Canonical URL */}
       <link rel="canonical" href={targetCanonicalUrl} />
 
       {/* Open Graph Meta Tags (Facebook, LinkedIn, Slack, WhatsApp) */}
-      <meta property="og:site_name" content="Aniket Dubey | Founder-First Strategic Business Advisory Partner" />
+      <meta property="og:site_name" content="Aniket Dubey | Strategic Business Advisory & Digital Growth" />
       <meta property="og:type" content={ogType} />
       <meta property="og:url" content={targetCanonicalUrl} />
       <meta property="og:title" content={title} />
@@ -177,6 +180,8 @@ export const SEO: React.FC<SEOProps> = ({
       <meta property="og:image:width" content={String(ogImageWidth)} />
       <meta property="og:image:height" content={String(ogImageHeight)} />
       <meta property="og:locale" content="en_IN" />
+      <meta property="og:locale:alternate" content="en_US" />
+      <meta property="og:locale:alternate" content="en_CA" />
 
       {publishedTime && <meta property="article:published_time" content={publishedTime} />}
       {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}

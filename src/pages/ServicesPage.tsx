@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { getServicesSchema } from '../utils/seoSchemas';
@@ -71,29 +71,26 @@ const BUSINESS_CHALLENGES = [
 
 export const ServicesPage: React.FC<ServicesPageProps> = ({ onSelectService }) => {
   const navigate = useNavigate();
-  const location = useLocation();
 
   const handleDiscuss = (serviceName = 'General Strategic Consulting') => {
     onSelectService(serviceName);
     navigate('/contact');
   };
 
-  const isCapabilities = location.pathname.startsWith('/capabilities');
-  const activePath = isCapabilities ? '/capabilities' : '/services';
   const servicesStructuredData = getServicesSchema();
 
   return (
     <div className="bg-[#080808] overflow-x-hidden">
       {/* React Helmet SEO Meta Tags */}
       <SEO
-        title="Capabilities | Aniket Dubey — Everything Your Business Needs to Build, Grow and Scale"
-        description="I bring together business strategy, creative thinking, and technology across Brand Positioning, Online Presence & Infrastructure, Customer Acquisition, and Business Automation."
-        keywords="Brand Positioning, Online Presence, Infrastructure, Customer Acquisition, Business Automation, AI Integration, Aniket Dubey"
-        canonicalPath={activePath}
+        title="Capabilities | Brand, Digital Infrastructure & AI Automation"
+        description="Explore four connected capabilities: Brand Positioning, Online Presence & Infrastructure, Customer Acquisition, and Business Automation for scalable growth."
+        keywords="Brand Positioning, Online Presence & Infrastructure, Customer Acquisition, Business Automation, AI Integration, AI Website Development, Digital Growth Services, Online Presence Optimization"
+        canonicalPath="/capabilities"
         ogType="website"
         breadcrumbs={[
           { name: 'Home', path: '/' },
-          { name: 'Capabilities', path: activePath },
+          { name: 'Capabilities', path: '/capabilities' },
         ]}
         jsonLd={servicesStructuredData}
       />
@@ -104,6 +101,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onSelectService }) =
           <img
             src={heroCapabilitiesBg}
             alt="Strategic Technology Operations Center & Infrastructure"
+            fetchPriority="high"
+            decoding="async"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover object-center opacity-55 scale-105 transition-opacity duration-700"
           />

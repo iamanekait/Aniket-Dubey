@@ -15,7 +15,7 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({ onOpenConsultationForm }) 
     {
       id: 'welcome',
       sender: 'assistant',
-      text: 'Hello! I am the AI Strategy Assistant for Aniket Dubey (Build. Own. Create. Sell). How can I assist with Automated Business Platforms, Independent Creator Platforms, Independent Private Persona, or Merchandise & Online Stores today?',
+      text: 'Hello! I am the AI Strategy Assistant for Aniket Dubey. How can I help you with Brand Positioning, Online Presence & Infrastructure, Customer Acquisition, or Business Automation today?',
       timestamp: 'Just now',
     },
   ]);
