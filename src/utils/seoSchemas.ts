@@ -46,7 +46,7 @@ export const PERSON_SCHEMA = {
   '@type': 'Person',
   '@id': `${BASE_URL}/#person`,
   name: CONSULTANT_INFO.name,
-  alternateName: ['Aniket Dubey Consulting', 'Dubey Conglomerate'],
+  alternateName: ['Aniket Dubey Consulting'],
   jobTitle: 'Founder-First Strategic Business Advisory Partner & Independent IT Contractor',
   description:
     'A strategic business advisory partner with 10+ years of experience helping entrepreneurs, businesses, and creators across Brand Positioning, Online Presence & Infrastructure, Customer Acquisition, and Business Automation.',
@@ -88,7 +88,6 @@ export const WEBSITE_SCHEMA = {
   '@id': `${BASE_URL}/#website`,
   url: BASE_URL,
   name: 'Aniket Dubey',
-  alternateName: 'Dubey Conglomerate',
   description:
     'Official website and advisory platform of Aniket Dubey, a founder-first strategic business advisory partner and independent IT contractor.',
   publisher: {

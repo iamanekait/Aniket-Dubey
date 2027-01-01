@@ -97,7 +97,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({
             <p>
               This website is operated by <strong className="text-[#F5F2ED]">Aniket Dubey</strong>, an independent
               business advisory partner and IT contractor operating under the brand name{' '}
-              <span className="text-[#F5F2ED]">Aniket Dubey / Dubey Conglomerate</span>.
+              <span className="text-[#F5F2ED]">Aniket Dubey</span>.
             </p>
             <div className="p-4 rounded-xl bg-[#121212] border border-[#292929] text-xs space-y-1.5">
               <p>

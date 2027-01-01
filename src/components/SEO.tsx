@@ -53,7 +53,7 @@ export interface SEOProps {
 }
 
 const DEFAULT_KEYWORDS =
-  'Strategic Business Advisory, Business Growth Consultant, Digital Growth Consultant, Brand Positioning, Online Presence & Infrastructure, Customer Acquisition, Business Automation, AI Advisory, AI Integration, Aniket Dubey, Dubey Conglomerate, India, United States, Canada';
+  'Strategic Business Advisory, Business Growth Consultant, Digital Growth Consultant, Brand Positioning, Online Presence & Infrastructure, Customer Acquisition, Business Automation, AI Advisory, AI Integration, Aniket Dubey, India, United States, Canada';
 
 /**
  * Builds Schema.org BreadcrumbList JSON-LD structure from breadcrumb items.
