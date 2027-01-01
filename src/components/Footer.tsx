@@ -27,7 +27,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
               </div>
             </Link>
             <p className="text-xs text-[#A6A6A6] leading-relaxed">
-              A founder-first strategic business advisory partner helping entrepreneurs, owner-operators, and scaling businesses solve operational friction, establish commercial authority, and deploy resilient managed IT systems.
+              A strategic business advisory partner helping entrepreneurs, business owners, and creators build recognizable brands, strengthen their digital presence, attract qualified customers, and scale with practical technology and AI automation.
             </p>
             <div className="text-xs text-[#A6A6A6]/80">
               10+ Years Cross-Industry Advisory

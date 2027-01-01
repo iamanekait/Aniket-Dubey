@@ -7,28 +7,47 @@ import { getHomeSchema } from '../utils/seoSchemas';
 
 const CORE_CAPABILITIES = [
   {
+    id: 'brand-positioning',
     number: '01',
     title: 'Brand Positioning',
     description:
       'Build a distinctive brand identity, establish your positioning and create a business people recognize and trust.',
   },
   {
+    id: 'online-presence-infrastructure',
     number: '02',
     title: 'Online Presence & Infrastructure',
     description:
       'Create business platforms that enhance the way your clients experience your brand.',
   },
   {
+    id: 'customer-acquisition',
     number: '03',
     title: 'Customer Acquisition',
     description:
       'Strengthen your visibility, reach qualified audiences and generate meaningful business opportunities.',
   },
   {
+    id: 'business-automation',
     number: '04',
     title: 'Business Automation',
     description:
       'Leverage technology, AI and intelligent systems to simplify operations and support business scalability.',
+  },
+];
+
+const TRACK_RECORD_HIGHLIGHTS = [
+  {
+    value: '10+ Years',
+    label: 'Global brand scaling with iWebNext (Technext Technosoft)',
+  },
+  {
+    value: '4 Capabilities',
+    label: 'Brand, digital infrastructure, acquisition & automation',
+  },
+  {
+    value: '3 Core Markets',
+    label: 'Remote advisory across the US, Canada & India',
   },
 ];
 
@@ -147,22 +166,27 @@ export const HomePage: React.FC = () => {
 
           <div className="grid sm:grid-cols-2 gap-6 lg:gap-7">
             {CORE_CAPABILITIES.map((capability) => (
-              <div
+              <Link
                 key={capability.number}
-                className="bg-[#121212] border border-[#292929] hover:border-[#D15301]/40 rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200"
+                to={`/capabilities#${capability.id}`}
+                className="group bg-[#121212] border border-[#292929] hover:border-[#D15301]/50 rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200"
               >
                 <div>
                   <span className="text-xs font-mono tabular-nums font-semibold text-[#D15301] block mb-4">
                     {capability.number}
                   </span>
-                  <h3 className="text-lg sm:text-xl font-bold text-[#F5F2ED] mb-3 leading-snug">
+                  <h3 className="text-lg sm:text-xl font-bold text-[#F5F2ED] group-hover:text-white mb-3 leading-snug transition-colors">
                     {capability.title}
                   </h3>
                   <p className="text-sm sm:text-[15px] text-[#A6A6A6] leading-relaxed">
                     {capability.description}
                   </p>
                 </div>
-              </div>
+                <span className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-[#D15301] group-hover:text-[#FFA86B] transition-colors">
+                  <span>Learn more</span>
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                </span>
+              </Link>
             ))}
           </div>
 
@@ -275,6 +299,24 @@ export const HomePage: React.FC = () => {
                 </div>
                 <p className="md:col-span-7 text-sm sm:text-base text-[#A6A6A6] leading-relaxed md:pl-0 pl-8">
                   {segment.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6.5 Track Record & Scope */}
+      <section className="py-14 sm:py-16 bg-[#080808] border-b border-[#292929]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#292929] border border-[#292929] rounded-2xl bg-[#121212]">
+            {TRACK_RECORD_HIGHLIGHTS.map((item) => (
+              <div key={item.value} className="p-6 sm:p-8 text-center sm:text-left">
+                <div className="text-2xl sm:text-3xl font-extrabold text-[#D15301] tracking-tight">
+                  {item.value}
+                </div>
+                <p className="mt-1.5 text-xs sm:text-sm text-[#A6A6A6] leading-relaxed">
+                  {item.label}
                 </p>
               </div>
             ))}

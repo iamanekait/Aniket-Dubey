@@ -164,7 +164,7 @@ export function buildContactEmailTemplates(
     220
   );
 
-  const plainText = `NEW CONSULTATION ENQUIRY — DUBEY CONGLOMERATE
+  const plainText = `NEW CONSULTATION ENQUIRY — ANIKET DUBEY ADVISORY
 ============================================================
 Reference ID:    ${enquiry.id}
 Date & Time:     ${new Date(enquiry.submittedAt).toUTCString()}
@@ -194,7 +194,7 @@ Scope:           Enquiry response processing only (not marketing or analytics co
 
 ============================================================
 Target Destination: ${TARGET_RECIPIENT_EMAIL}
-Website: aniketdubey.com (Dubey Conglomerate)
+Website: aniketdubey.com (Aniket Dubey Advisory)
 Direct reply to this email will respond to: ${enquiry.email}
 `;
 
@@ -248,7 +248,7 @@ Direct reply to this email will respond to: ${enquiry.email}
   <div class="card">
     <div class="header">
       <h1>New Consultation Enquiry</h1>
-      <p>Dubey Conglomerate — Aniket Dubey Advisory Platform</p>
+      <p>Aniket Dubey — Strategic Business Advisory</p>
       <span class="badge">REF: ${escId}</span>
     </div>
     <div class="content">
@@ -287,7 +287,7 @@ Direct reply to this email will respond to: ${enquiry.email}
       </div>
     </div>
     <div class="footer">
-      Automated consultation delivery service • Dubey Conglomerate (aniketdubey.com)
+      Automated consultation delivery service • Aniket Dubey Advisory (aniketdubey.com)
     </div>
   </div>
 </body>
@@ -309,7 +309,7 @@ Direct reply to this email will respond to: ${enquiry.email}
       `Date: ${new Date(enquiry.submittedAt).toUTCString()}\n\n` +
       `Business Overview & Objectives:\n${enquiry.message}\n` +
       `----------------------------------------\n` +
-      `Sent via Dubey Conglomerate Portal (aniketdubey.com)`
+      `Sent via Aniket Dubey Advisory (aniketdubey.com)`
   );
   const mailtoUrl = `mailto:${TARGET_RECIPIENT_EMAIL}?subject=${mailtoSubject}&body=${mailtoBody}`;
 

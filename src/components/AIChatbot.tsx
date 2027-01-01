@@ -1,33 +1,74 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Bot, User, Sparkles, Loader2, X, Send, ExternalLink } from 'lucide-react';
+import { Bot, User, Sparkles, Loader2, X, Send, ExternalLink, Trash2, FileText } from 'lucide-react';
 import { ChatMessage } from '../types';
 import { CONSULTANT_INFO } from '../data';
 
 interface AIChatbotProps {
-  onOpenConsultationForm: () => void;
+  onOpenConsultationForm: (prefillSummary?: string) => void;
+}
+
+const CHAT_STORAGE_KEY = 'ad_strategy_chat_v1';
+const MAX_STORED_MESSAGES = 30;
+const MAX_HISTORY_SENT = 10;
+
+const WELCOME_MESSAGE: ChatMessage = {
+  id: 'welcome',
+  sender: 'assistant',
+  text: 'Hello! I am the AI Strategy Assistant for Aniket Dubey. How can I help you with Brand Positioning, Online Presence & Infrastructure, Customer Acquisition, or Business Automation today?',
+  timestamp: 'Just now',
+};
+
+function loadSavedMessages(): ChatMessage[] {
+  if (typeof window === 'undefined') return [WELCOME_MESSAGE];
+  try {
+    const raw = window.localStorage.getItem(CHAT_STORAGE_KEY);
+    if (!raw) return [WELCOME_MESSAGE];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed) || parsed.length === 0) return [WELCOME_MESSAGE];
+    const valid = parsed
+      .filter(
+        (m): m is ChatMessage =>
+          Boolean(m) &&
+          typeof m === 'object' &&
+          typeof m.id === 'string' &&
+          (m.sender === 'user' || m.sender === 'assistant') &&
+          typeof m.text === 'string' &&
+          typeof m.timestamp === 'string'
+      )
+      .slice(-MAX_STORED_MESSAGES);
+    return valid.length > 0 ? valid : [WELCOME_MESSAGE];
+  } catch {
+    return [WELCOME_MESSAGE];
+  }
 }
 
 export const AIChatbot: React.FC<AIChatbotProps> = ({ onOpenConsultationForm }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState('');
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      id: 'welcome',
-      sender: 'assistant',
-      text: 'Hello! I am the AI Strategy Assistant for Aniket Dubey. How can I help you with Brand Positioning, Online Presence & Infrastructure, Customer Acquisition, or Business Automation today?',
-      timestamp: 'Just now',
-    },
-  ]);
+  const [messages, setMessages] = useState<ChatMessage[]>(() => loadSavedMessages());
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
 
   const quickPrompts = [
-    'What services are offered?',
-    'Explain the 4-step approach',
-    'Where is the Durgapur office?',
+    'How can you help my business?',
+    'Explain your 4 capabilities',
+    'Do you work with US, Canada & India?',
     'How do I book a consultation?',
   ];
+
+  const hasUserMessages = messages.some((m) => m.sender === 'user');
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(
+        CHAT_STORAGE_KEY,
+        JSON.stringify(messages.slice(-MAX_STORED_MESSAGES))
+      );
+    } catch {
+      // Ignore storage quota or privacy-mode errors
+    }
+  }, [messages]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -39,10 +80,40 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({ onOpenConsultationForm }) 
     }
   }, [messages, isOpen]);
 
+  const handleClearChat = () => {
+    setMessages([WELCOME_MESSAGE]);
+    try {
+      window.localStorage.removeItem(CHAT_STORAGE_KEY);
+    } catch {
+      // Ignore storage errors
+    }
+  };
+
+  const handleSendToContactForm = () => {
+    const userQuestions = messages
+      .filter((m) => m.sender === 'user')
+      .slice(-5)
+      .map((m) => `- ${m.text.trim()}`);
+    const summary =
+      userQuestions.length > 0
+        ? `Following up from my chat with the AI Strategy Assistant:\n${userQuestions.join('\n')}`
+        : '';
+    setIsOpen(false);
+    onOpenConsultationForm(summary);
+  };
+
   const handleSend = async (messageText?: string) => {
     const rawText = (messageText || input).trim();
     if (!rawText || isLoading) return;
     const textToSend = rawText.slice(0, 2000);
+
+    const historyPayload = messages
+      .filter((m) => m.id !== 'welcome')
+      .slice(-MAX_HISTORY_SENT)
+      .map((m) => ({
+        role: m.sender,
+        text: m.text.slice(0, 1500),
+      }));
 
     const userMessage: ChatMessage = {
       id: `user-${Date.now()}`,
@@ -60,7 +131,10 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({ onOpenConsultationForm }) 
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ message: textToSend }),
+        body: JSON.stringify({
+          message: textToSend,
+          history: historyPayload,
+        }),
       });
 
       const data = await response.json().catch(() => ({}));
@@ -84,7 +158,7 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({ onOpenConsultationForm }) 
         {
           id: `assistant-err-${Date.now()}`,
           sender: 'assistant',
-          text: `Aniket Dubey provides Automated Business Platforms, Independent Creator Platforms, Independent Private Persona, and Merchandise & Online Stores. You can reach out directly at ${CONSULTANT_INFO.email} or call ${CONSULTANT_INFO.formattedPhone}.`,
+          text: `Aniket Dubey advises across Brand Positioning, Online Presence & Infrastructure, Customer Acquisition, and Business Automation for clients across the US, Canada, and India. You can reach out directly at ${CONSULTANT_INFO.email} or call ${CONSULTANT_INFO.formattedPhone}.`,
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         },
       ]);
@@ -245,7 +319,19 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({ onOpenConsultationForm }) 
             </div>
 
             <div className="flex items-center gap-1 shrink-0">
+              {hasUserMessages && (
+                <button
+                  type="button"
+                  onClick={handleClearChat}
+                  title="Clear chat history"
+                  aria-label="Clear chat history"
+                  className="p-1.5 text-[#A6A6A6] hover:text-white rounded-lg hover:bg-[#171717] transition-colors cursor-pointer"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
+              )}
               <button
+                type="button"
                 onClick={() => setIsOpen(false)}
                 className="p-1.5 text-[#A6A6A6] hover:text-white rounded-lg hover:bg-[#171717] transition-colors cursor-pointer"
                 aria-label="Close Chat"
@@ -298,7 +384,7 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({ onOpenConsultationForm }) 
             {isLoading && (
               <div className="flex items-center gap-2 text-[#A6A6A6] text-xs py-2">
                 <Loader2 className="w-3.5 h-3.5 animate-spin text-[#D15301]" />
-                <span>Aniket's assistant is thinking...</span>
+                <span>Aniket&apos;s assistant is thinking...</span>
               </div>
             )}
             <div ref={messagesEndRef} />
@@ -309,6 +395,7 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({ onOpenConsultationForm }) 
             {quickPrompts.map((prompt) => (
               <button
                 key={prompt}
+                type="button"
                 onClick={() => handleSend(prompt)}
                 disabled={isLoading}
                 className="whitespace-nowrap text-[10px] font-medium px-2.5 py-1.5 rounded-full bg-[#121212] hover:bg-[#D15301]/15 text-[#F5F2ED] hover:text-white border border-[#292929] hover:border-[#D15301]/40 transition-colors cursor-pointer shrink-0 disabled:opacity-50"
@@ -332,7 +419,7 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({ onOpenConsultationForm }) 
                 value={input}
                 maxLength={2000}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask about strategy, IT, or booking..."
+                placeholder="Ask about branding, growth, automation, or booking..."
                 className="flex-1 bg-[#080808] border border-[#292929] rounded-xl px-3 py-2 text-base sm:text-xs text-[#F5F2ED] placeholder-[#A6A6A6]/60 focus:outline-none focus:ring-1 focus:ring-[#D15301]"
               />
               <button
@@ -344,13 +431,25 @@ export const AIChatbot: React.FC<AIChatbotProps> = ({ onOpenConsultationForm }) 
                 <Send className="w-3.5 h-3.5" />
               </button>
             </form>
-            <div className="flex items-center justify-between mt-2 pt-1 border-t border-[#292929] text-[10px] text-[#A6A6A6]">
-              <span>Book Consultation:</span>
+            <div className="flex items-center justify-between gap-2 mt-2 pt-1.5 border-t border-[#292929] text-[10px] text-[#A6A6A6]">
+              {hasUserMessages ? (
+                <button
+                  type="button"
+                  onClick={handleSendToContactForm}
+                  id="chatbot-send-to-contact-btn"
+                  className="text-[#F5F2ED] hover:text-[#D15301] inline-flex items-center gap-1 cursor-pointer font-medium transition-colors"
+                >
+                  <FileText className="w-2.5 h-2.5 text-[#D15301]" />
+                  <span>Send to Contact Form</span>
+                </button>
+              ) : (
+                <span>Book Consultation:</span>
+              )}
               <a
                 href={CONSULTANT_INFO.bookingUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#D15301] hover:text-[#B94700] hover:underline flex items-center gap-1 cursor-pointer font-medium"
+                className="text-[#D15301] hover:text-[#B94700] hover:underline flex items-center gap-1 cursor-pointer font-medium shrink-0"
               >
                 <span>Zoom Scheduler</span>
                 <ExternalLink className="w-2.5 h-2.5" />

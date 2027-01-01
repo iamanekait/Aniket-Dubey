@@ -42,7 +42,7 @@ export const CrossIndustry: React.FC<CrossIndustryProps> = ({ onScheduleClick })
                 </div>
                 <div className="flex items-start gap-2.5">
                   <CheckCircle className="w-4 h-4 text-[#D15301] shrink-0 mt-1" />
-                  <span>Custom IT & content workflows designed around your team</span>
+                  <span>Practical digital systems &amp; automation designed around your team</span>
                 </div>
               </div>
             </div>

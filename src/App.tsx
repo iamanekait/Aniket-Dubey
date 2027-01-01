@@ -93,7 +93,17 @@ function AppContent() {
       />
 
       {/* Floating Interactive Elements */}
-      <AIChatbot onOpenConsultationForm={() => navigate('/contact')} />
+      <AIChatbot
+        onOpenConsultationForm={(prefillSummary) => {
+          if (prefillSummary) {
+            setFormData((prev) => ({
+              ...prev,
+              message: prefillSummary.slice(0, 4000),
+            }));
+          }
+          navigate('/contact');
+        }}
+      />
       <ScrollToTop />
     </div>
   );

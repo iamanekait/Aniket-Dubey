@@ -1,4 +1,4 @@
-import { ServiceItem, ApproachStep, PortfolioProject, FaqItem } from './types';
+import { ServiceItem, ApproachStep, FaqItem } from './types';
 
 export const CONSULTANT_INFO = {
   name: "Aniket Dubey",
@@ -14,7 +14,7 @@ export const CONSULTANT_INFO = {
   locationName: "Benachity, Durgapur, West Bengal",
   bookingUrl: "https://scheduler.zoom.us/aniketdubey/consultation",
   bioHeadline: "A founder-first strategic business advisory partner guiding entrepreneurs and scaling enterprises.",
-  bioSummary: "Aniket Dubey is a founder-first strategic business advisory partner with over a decade of hands-on experience. He works directly alongside entrepreneurs and founders to eliminate operational friction, build trust-driven content marketing engines, and deploy resilient managed IT infrastructure.",
+  bioSummary: "Aniket Dubey is a founder-first strategic business advisory partner with over 10 years of experience helping entrepreneurs, business owners, and creators build recognizable brands, strengthen their digital presence, attract qualified customers, and scale through practical technology and AI automation.",
   linkedin: "https://www.linkedin.com/in/aniketdubey1996/?isSelfProfile=true",
   instagram: "https://www.instagram.com/iamaniketdubey",
   socialLinks: [
@@ -50,7 +50,7 @@ export const FOUNDER_FIRST_ADVANTAGES = [
     icon: "Layers",
     title: "Unified Business & IT Synergy",
     tagline: "Strategy Meets Technical Backbone",
-    description: "Most consultants understand business or IT, rarely both. I bridge commercial growth with content positioning and resilient, secure managed IT infrastructure.",
+    description: "Most consultants understand business or technology, rarely both. I bridge brand positioning and commercial growth with digital infrastructure and practical AI automation.",
   },
   {
     icon: "Target",
@@ -62,83 +62,83 @@ export const FOUNDER_FIRST_ADVANTAGES = [
 
 export const SERVICES: ServiceItem[] = [
   {
-    id: "automated-business-platforms",
-    title: "Automated Business Platforms",
-    subtitle: "Build, Optimize & Scale Without Technical Complexity",
+    id: "brand-positioning",
+    title: "Brand Positioning",
+    subtitle: "Build a Recognizable & Trusted Brand",
     description:
-      "I help businesses build, optimize and scale their business platforms so that they don't have to worry about technical complexities holding them back from running and scaling their business.",
-    tag: "BUILD.",
+      "Build a distinctive brand identity, clarify your positioning, and create a consistent brand experience people recognize and trust.",
+    tag: "01.",
     features: [
-      "Business platform architecture & build",
-      "Performance & workflow optimization",
-      "Scalable technical infrastructure",
-      "Hands-off technical complexity management"
+      "Brand positioning & strategy",
+      "Visual & verbal brand identity",
+      "Corporate branding systems",
+      "Creative direction & consistency"
     ],
     benefits: [
-      "Build, optimize, and scale business platforms without technical bottlenecks slowing you down",
-      "Eliminate operational friction between your team and underlying software systems",
-      "Focus on running and growing your business while technical complexity is handled cleanly",
-      "Future-proof platform architecture aligned with long-term commercial growth"
+      "Stand out clearly in competitive markets with sharper positioning",
+      "Communicate your value consistently across every touchpoint",
+      "Build lasting recognition and trust with the right audience",
+      "Create a cohesive foundation for digital growth and sales"
     ]
   },
   {
-    id: "independent-creator-platforms",
-    title: "Independent Creator Platforms",
-    subtitle: "Stop Building on Rented Algorithms",
+    id: "online-presence-infrastructure",
+    title: "Online Presence & Infrastructure",
+    subtitle: "Websites, Platforms & Digital Systems",
     description:
-      "Stop building on rented algorithms. With social media being unpredictable these days, from account suspensions and fake profiles to AI-generated accounts and rising platform fees, it's becoming important for creators to have a space of their own outside social media. I help creators turn their personal brand into a business they actually own and grow, without having to rely entirely on social media or its changing policies.",
-    tag: "OWN.",
+      "Create business websites, ecommerce platforms, and digital systems designed to support how clients experience your brand and how you operate online.",
+    tag: "02.",
     features: [
-      "Owned digital spaces outside social media",
-      "Protection from algorithm & policy shifts",
-      "Direct audience & brand ownership",
-      "Personal brand-to-business architecture"
+      "Business websites & web platforms",
+      "Ecommerce & online storefronts",
+      "User-focused digital experiences",
+      "Connected business systems"
     ],
     benefits: [
-      "Stop relying entirely on unpredictable social algorithms, changing policies, or rising platform fees",
-      "Protect your presence against account suspensions, fake profiles, and AI-generated noise",
-      "Own a dedicated space outside social media where you directly nurture your audience",
-      "Turn your personal brand into a real, independent business you own and grow"
+      "Present your brand credibly across every digital channel",
+      "Turn website visitors into qualified enquiries and customers",
+      "Establish reliable digital infrastructure aligned with growth",
+      "Eliminate disconnected tools and technical bottlenecks"
     ]
   },
   {
-    id: "independent-private-persona",
-    title: "Independent Private Persona",
-    subtitle: "Build Your Influence Without Revealing Your Identity",
+    id: "customer-acquisition",
+    title: "Customer Acquisition",
+    subtitle: "Visibility, Qualified Traffic & Enquiries",
     description:
-      "Build your influence without revealing your identity. Independent Private Persona empowers women to build independent digital creator businesses through custom-developed AI personas. From creating a unique virtual identity and establishing social media presence to producing AI-powered content and developing monetisation opportunities, we provide the tools, strategy and support to help women become independent digital creators. You remain in control of your persona, creative direction, content and business decisions. Your real-world identity doesn't have to become your public identity. Your persona. Your business. Your rules.",
-    tag: "CREATE.",
+      "Strengthen your online visibility, reach qualified audiences, and generate meaningful enquiries and opportunities for growth.",
+    tag: "03.",
     features: [
-      "Custom-developed AI persona creation",
-      "Virtual identity & social presence setup",
-      "AI-powered content production workflows",
-      "Monetisation strategy & creator autonomy"
+      "Online visibility & search presence",
+      "Targeted audience reach",
+      "Lead & enquiry generation",
+      "Conversion-focused messaging"
     ],
     benefits: [
-      "Empower women to build independent digital creator businesses while protecting real-world privacy",
-      "Complete end-to-end tools, strategy, and support from virtual identity to monetisation",
-      "Retain full control of your persona, creative direction, content, and business decisions",
-      "Your persona, your business, your rules — without making your private identity public"
+      "Get your business in front of the right prospective customers",
+      "Move beyond vanity traffic toward qualified enquiries",
+      "Connect brand awareness directly to commercial pipeline",
+      "Build repeatable acquisition foundations across markets"
     ]
   },
   {
-    id: "merchandise-online-stores",
-    title: "Merchandise & Online Stores",
-    subtitle: "Helping Creators, Influencers, Entrepreneurs & Established Businesses",
+    id: "business-automation",
+    title: "Business Automation",
+    subtitle: "AI Integration & Smarter Workflows",
     description:
-      "Helping creators, influencers, entrepreneurs and established businesses. A strong brand can extend beyond its digital presence. It can become a collection of products, merchandise and experiences that people connect with. We help individuals and businesses transform brand identities, creative concepts and intellectual property into commercially viable product opportunities.",
-    tag: "SELL.",
+      "Leverage AI integration, workflow automation, and intelligent digital systems to simplify operations, reduce complexity, and support scalability.",
+    tag: "04.",
     features: [
-      "Brand-to-product & IP commercialization",
-      "Custom online store development",
-      "Curated merchandise & product collections",
-      "Scalable e-commerce conversion systems"
+      "AI integration & advisory",
+      "Operational workflow automation",
+      "Enquiry & follow-up pipelines",
+      "Scalable digital systems"
     ],
     benefits: [
-      "Extend your brand beyond digital content into tangible products, merchandise, and experiences",
-      "Transform brand identities, creative concepts, and IP into commercially viable product lines",
-      "Tailored storefronts built for creators, influencers, entrepreneurs, and established businesses",
-      "Create lasting audience connection and diversified revenue outside ad-driven platforms"
+      "Reduce repetitive manual work across day-to-day operations",
+      "Adopt AI practically without adding unnecessary complexity",
+      "Improve speed, consistency, and visibility across workflows",
+      "Free founder time to focus on strategy and customer growth"
     ]
   }
 ];
@@ -245,7 +245,7 @@ export const CONSULTING_APPROACH: ApproachStep[] = [
     description: "Formulate a custom founder-first execution roadmap tailored to your specific commercial objectives.",
     deliverables: [
       "Customized growth blueprint with prioritized milestones",
-      "Integrated content marketing & lead generation framework",
+      "Customer acquisition & online visibility framework",
       "Tailored technology management and infrastructure roadmap"
     ]
   },
@@ -280,162 +280,10 @@ export const PERSONAL_MANIFESTO = [
   {
     principle: "Unified Business & IT Synergy",
     tagline: "Technology Built for Commercial Growth",
-    description: "Strategy without technical capability creates bottlenecks, and IT without business direction is just overhead. I align your commercial goals with robust technology and high-converting content marketing."
+    description: "Strategy without technical capability creates bottlenecks, and technology without business direction is just overhead. I align your commercial goals with clear positioning, reliable digital infrastructure, and practical automation."
   }
 ];
 
-export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
-  {
-    id: "automated-business-platforms",
-    number: "01",
-    title: "Automated Business Platforms",
-    subtitle: "Building a business that doesn't depend on manual processes.",
-    category: "Automated Business Platforms",
-    clientType: "Scaling Businesses & Operations Teams",
-    tag: "01 • BUILD.",
-    context:
-      "Imagine having a connected business ecosystem where essential operations, customer interactions and workflows work together seamlessly.",
-    challenge:
-      "A growing business often reaches a point where managing operations becomes as challenging as growing the business itself. Disconnected tools, repetitive tasks, manual coordination and inefficient workflows consume valuable time and resources.\n\nBusiness owners find themselves spending more time managing operations than focusing on customers, strategy and growth.",
-    painPoints: [
-      "Dependence on manual processes and repetitive tasks.",
-      "Multiple disconnected tools managing different business functions.",
-      "Inefficient customer enquiry and follow-up management.",
-      "Lack of visibility into business operations.",
-      "Operational complexity increasing with business growth."
-    ],
-    opportunity:
-      "Imagine having a connected business ecosystem where essential operations, customer interactions and workflows work together seamlessly.",
-    solution:
-      "We help businesses build integrated and automated digital platforms that simplify operations and reduce technical complexities. From streamlining workflows and connecting business systems to automating repetitive processes, we create solutions aligned with the way each business operates.",
-    outcomeSummary:
-      "A more organised, efficient and scalable business with less operational friction and more time to focus on growth.",
-    keyOutcomes: [
-      "Connected business ecosystem unifying operations, customer interactions, and workflows",
-      "Eliminated manual repetition and disconnected tool sprawl across teams",
-      "A more organised, efficient, and scalable business with less operational friction"
-    ],
-    toolsAndFrameworks: [
-      "Workflow Automation",
-      "Connected Business Systems",
-      "Enquiry & Follow-Up Pipelines",
-      "Operational Visibility"
-    ]
-  },
-  {
-    id: "independent-creator-platforms",
-    number: "02",
-    title: "Independent Creator Platforms",
-    subtitle: "Turn your personal brand into a business you actually own.",
-    category: "Independent Creator Platforms",
-    clientType: "Digital Creators & Personal Brands",
-    tag: "02 • OWN.",
-    context:
-      "Build a digital presence that belongs to you, where your audience can connect directly with your brand and your content can create value beyond social media.",
-    challenge:
-      "Creators spend years building their audience, reputation and influence on social media platforms they don't own or control.\n\nChanging algorithms, account suspensions, declining reach, increasing platform fees and unpredictable policies can put their entire digital presence at risk. Despite having a loyal following, many creators lack an independent platform to manage their audience, content and business opportunities.",
-    painPoints: [
-      "Complete dependence on third-party social media platforms.",
-      "Limited control over audience relationships.",
-      "Risk of losing reach or access due to changing platform policies.",
-      "Restricted monetisation opportunities.",
-      "No independent digital ecosystem for their personal brand and intellectual property."
-    ],
-    opportunity:
-      "Build a digital presence that belongs to you, where your audience can connect directly with your brand and your content can create value beyond social media.",
-    solution:
-      "We help creators establish independent digital business platforms around their personal brands, content and intellectual property. From building an owned digital presence and audience engagement channels to developing content ecosystems and monetisation opportunities, we help creators move beyond platform dependency.",
-    outcomeSummary:
-      "An independent creator business with greater ownership, control and flexibility to build long-term value beyond social media.",
-    keyOutcomes: [
-      "Direct audience connection and ownership outside third-party social algorithms",
-      "Protected personal brand, content ecosystem, and intellectual property",
-      "Greater ownership, control, and flexibility for long-term monetisation"
-    ],
-    toolsAndFrameworks: [
-      "Owned Creator Platform",
-      "Direct Audience Channels",
-      "Content Ecosystem",
-      "Independent Monetisation"
-    ]
-  },
-  {
-    id: "independent-private-persona",
-    number: "03",
-    title: "Independent Private Persona",
-    subtitle: "Build your influence without revealing your identity.",
-    category: "Independent Private Persona",
-    clientType: "Women Digital Creators & Privacy-First Brands",
-    tag: "03 • CREATE.",
-    context:
-      "What if you could build a digital creator identity, establish an audience and develop a business without having to become the face of your brand?",
-    challenge:
-      "Many women have the creativity, knowledge and ambition to become digital creators but hesitate to step into the public spotlight.\n\nPrivacy concerns, personal safety, social expectations and the pressure of maintaining a public identity can become barriers to building a creator business. They want to participate in the digital economy without making their real-world identity their public identity.",
-    painPoints: [
-      "Reluctance to reveal their real identity online.",
-      "Privacy and personal safety concerns.",
-      "Lack of technical expertise to develop AI personas.",
-      "Difficulty creating consistent digital content.",
-      "Uncertainty about building an audience and monetising a digital identity."
-    ],
-    opportunity:
-      "What if you could build a digital creator identity, establish an audience and develop a business without having to become the face of your brand?",
-    solution:
-      "Through Independent Private Persona, we empower women to build independent digital creator businesses using custom-developed AI personas.\n\nFrom conceptualising unique virtual identities and developing their personalities to creating AI-powered content, establishing social media presence and exploring monetisation opportunities, we provide the tools, strategy and support to build a creator business.\n\nYou remain in control of your persona, creative direction, content and business decisions. Your real-world identity doesn't have to become your public identity.",
-    outcomeSummary:
-      "An opportunity to build and operate an independent digital creator business with privacy, creative freedom and control over your virtual identity.",
-    closingStatement: "Your persona. Your business. Your rules.",
-    keyOutcomes: [
-      "Custom-developed AI persona and virtual identity without exposing real-world identity",
-      "AI-powered content production, social media presence, and monetisation strategy",
-      "Complete creative freedom and ownership — Your persona. Your business. Your rules."
-    ],
-    toolsAndFrameworks: [
-      "Custom AI Personas",
-      "Virtual Identity Design",
-      "AI-Powered Content",
-      "Privacy-First Monetisation"
-    ]
-  },
-  {
-    id: "merchandise-online-stores",
-    number: "04",
-    title: "Merchandise & Online Stores",
-    subtitle: "Turn your brand identity into products people can own.",
-    category: "Merchandise & Online Stores",
-    clientType: "Creators, Influencers, Entrepreneurs & Established Businesses",
-    tag: "04 • SELL.",
-    context:
-      "Extend your brand beyond its digital presence and create products, merchandise and experiences that customers can connect with and purchase.",
-    challenge:
-      "A strong brand can build recognition, influence communities and create meaningful connections. However, many creators, entrepreneurs and businesses struggle to translate that brand value into commercially viable products.\n\nCreators have an audience but no merchandise strategy. Entrepreneurs have product ideas but lack the infrastructure to sell them. Established businesses want to expand their product offerings but need a cohesive approach to product development and online retail.",
-    painPoints: [
-      "Brand recognition not translating into additional revenue opportunities.",
-      "Creators struggling to commercialise their influence.",
-      "Difficulty identifying and developing viable product ideas.",
-      "Lack of a cohesive merchandise and product strategy.",
-      "No independent online channel for selling branded products."
-    ],
-    opportunity:
-      "Extend your brand beyond its digital presence and create products, merchandise and experiences that customers can connect with and purchase.",
-    solution:
-      "We help creators, influencers, entrepreneurs and established businesses transform their brand identities, creative concepts and intellectual property into commercially viable product opportunities.\n\nFrom product conceptualisation and merchandise strategy to brand-led product development and online retail platforms, we help establish the foundation for selling products directly to customers.",
-    outcomeSummary:
-      "A brand that extends beyond visibility and influence into tangible products, new revenue opportunities and stronger customer relationships.",
-    closingStatement: "Turn your brand into something people can own.",
-    keyOutcomes: [
-      "Brand identities, creative concepts, and IP transformed into viable product opportunities",
-      "Cohesive merchandise strategy and brand-led product development",
-      "Independent online retail storefronts for direct-to-customer sales"
-    ],
-    toolsAndFrameworks: [
-      "Merchandise Strategy",
-      "Brand-Led Product Development",
-      "IP Commercialisation",
-      "Direct-to-Customer Online Stores"
-    ]
-  }
-];
 
 export const TARGET_AUDIENCE_PILLARS = [
   {
@@ -467,13 +315,13 @@ export const CONTACT_FAQS: FaqItem[] = [
     category: "Services & Scope",
     question: "What core capabilities and services can I enquire about?",
     answer:
-      "Built around the tagline Build. Own. Create. Sell, Aniket Dubey offers four core capabilities: BUILD. — Automated Business Platforms (building, optimizing, and scaling business platforms without technical complexity), OWN. — Independent Creator Platforms (helping creators turn personal brands into owned businesses outside rented social algorithms), CREATE. — Independent Private Persona (empowering women to build privacy-first digital creator businesses through custom AI personas), and SELL. — Merchandise & Online Stores (transforming brand identities, creative concepts, and IP into commercial products and storefronts)."
+      "Aniket Dubey works across four connected capabilities: Brand Positioning (brand identity, positioning, and creative direction), Online Presence & Infrastructure (business websites, ecommerce platforms, and digital systems), Customer Acquisition (visibility, qualified audiences, and enquiry generation), and Business Automation (AI integration, workflow automation, and scalable systems)."
   },
   {
     category: "Locations Served",
     question: "Do you consult exclusively in Durgapur and West Bengal, or do you work remotely?",
     answer:
-      "While Aniket's office is located in Uttarpally, Benachity, Durgapur, West Bengal for in-person advisory across the region, he provides comprehensive remote strategic consulting pan-India and internationally, backed by over 10 years of global brand scaling experience across North American markets."
+      "While Aniket's office is located in Uttarpally, Benachity, Durgapur, West Bengal for in-person advisory across the region, he works remotely with founders, businesses, and creators across India, the United States, and Canada — backed by over 10 years of global brand-scaling experience across North American markets."
   },
   {
     category: "Engagement Model",
@@ -491,7 +339,7 @@ export const CONTACT_FAQS: FaqItem[] = [
     category: "Response Time",
     question: "How quickly will I receive a response after submitting an enquiry?",
     answer:
-      "Consultation enquiries submitted via the contact form or sent to email@aniketdubey.com are typically reviewed and answered within 1 to 2 business days. For urgent business or managed IT matters, you may call +91 99329 79875 Monday through Saturday."
+      "Consultation enquiries submitted via the contact form or sent to email@aniketdubey.com are typically reviewed and answered within 1 to 2 business days. For urgent business enquiries, you may call +91 99329 79875 Monday through Saturday."
   }
 ];
 

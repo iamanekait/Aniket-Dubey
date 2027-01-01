@@ -23,7 +23,7 @@ export const CallToAction: React.FC<CallToActionProps> = ({ onScheduleClick }) =
         </h2>
 
         <p className="text-base sm:text-lg text-[#A6A6A6] max-w-2xl mx-auto leading-relaxed mb-10">
-          Whether you are facing market headwinds, seeking to professionalize your IT infrastructure, or ready to turn content marketing into a consistent revenue engine, let's discuss your challenges and outline a practical path forward.
+          Whether you are building a stronger brand, strengthening your online presence, improving customer acquisition, or simplifying operations with AI automation, let&apos;s discuss your challenges and outline a practical path forward.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 max-w-2xl mx-auto mb-10">

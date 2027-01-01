@@ -1,5 +1,5 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { SEO } from '../components/SEO';
 import { getServicesSchema } from '../utils/seoSchemas';
@@ -11,6 +11,7 @@ interface ServicesPageProps {
 
 const CAPABILITIES = [
   {
+    id: 'brand-positioning',
     number: '01',
     title: 'Brand Positioning',
     lead: 'Build a brand that stands out, communicates your value and earns recognition.',
@@ -18,6 +19,7 @@ const CAPABILITIES = [
       'From brand positioning and identity to corporate branding and creative direction, establish a consistent foundation for how your business is perceived.',
   },
   {
+    id: 'online-presence-infrastructure',
     number: '02',
     title: 'Online Presence & Infrastructure',
     lead: 'Create a digital ecosystem that supports your business objectives.',
@@ -25,6 +27,7 @@ const CAPABILITIES = [
       'From business websites and ecommerce platforms to digital experiences and business systems, establish the infrastructure needed to operate and grow online.',
   },
   {
+    id: 'customer-acquisition',
     number: '03',
     title: 'Customer Acquisition',
     lead: 'Get your business in front of the right people.',
@@ -32,6 +35,7 @@ const CAPABILITIES = [
       'Develop strategies that strengthen online visibility, attract qualified audiences, generate enquiries and create opportunities for customer acquisition.',
   },
   {
+    id: 'business-automation',
     number: '04',
     title: 'Business Automation',
     lead: 'Make technology work smarter for your business.',
@@ -71,6 +75,18 @@ const BUSINESS_CHALLENGES = [
 
 export const ServicesPage: React.FC<ServicesPageProps> = ({ onSelectService }) => {
   const navigate = useNavigate();
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return;
+    const targetId = hash.replace('#', '');
+    const el = document.getElementById(targetId);
+    if (el) {
+      window.setTimeout(() => {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    }
+  }, [hash]);
 
   const handleDiscuss = (serviceName = 'General Strategic Consulting') => {
     onSelectService(serviceName);
@@ -202,7 +218,8 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onSelectService }) =
             {CAPABILITIES.map((capability) => (
               <div
                 key={capability.number}
-                className="bg-[#121212] border border-[#292929] hover:border-[#D15301]/40 rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200"
+                id={capability.id}
+                className="scroll-mt-28 bg-[#121212] border border-[#292929] hover:border-[#D15301]/40 rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-colors duration-200"
               >
                 <div className="space-y-3">
                   <span className="text-xs font-mono tabular-nums font-semibold text-[#D15301] block">
@@ -217,6 +234,16 @@ export const ServicesPage: React.FC<ServicesPageProps> = ({ onSelectService }) =
                   <p className="text-sm sm:text-[15px] text-[#A6A6A6] leading-relaxed">
                     {capability.description}
                   </p>
+                </div>
+                <div className="mt-6 pt-4 border-t border-[#292929]">
+                  <button
+                    type="button"
+                    onClick={() => handleDiscuss(capability.title)}
+                    className="group inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#D15301] hover:text-[#FFA86B] transition-colors cursor-pointer"
+                  >
+                    <span>Discuss this capability</span>
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                  </button>
                 </div>
               </div>
             ))}

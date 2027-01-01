@@ -15,7 +15,7 @@ import {
   Copy,
   Check,
 } from 'lucide-react';
-import { CONSULTANT_INFO, SERVICES } from '../data';
+import { CONSULTANT_INFO } from '../data';
 import { ContactFormData } from '../types';
 
 interface ContactSectionProps {
@@ -115,7 +115,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ formData, setFor
         `Service Required: ${snapshot.service}\n\n` +
         `Message & Objectives:\n${snapshot.message}\n\n` +
         `Target Destination: email@aniketdubey.com\n` +
-        `Sent via Dubey Conglomerate Portal (aniketdubey.com)`
+        `Sent via Aniket Dubey Advisory (aniketdubey.com)`
     );
     const backupMailtoUrl = `mailto:email@aniketdubey.com?subject=${mailtoSubject}&body=${mailtoBody}`;
 
@@ -223,7 +223,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ formData, setFor
                 <h3 className="text-xl font-bold text-[#F5F2ED] mb-1">{CONSULTANT_INFO.name}</h3>
                 <p className="text-sm font-semibold text-[#D15301] mb-4">{CONSULTANT_INFO.title}</p>
                 <p className="text-xs text-[#A6A6A6] leading-relaxed">
-                  Available for in-person advisory in Durgapur and across West Bengal, as well as comprehensive remote strategic consulting pan-India.
+                  Available for in-person advisory in Durgapur and across West Bengal, and remote strategic advisory for clients across India, the United States, and Canada.
                 </p>
               </div>
 
@@ -296,10 +296,6 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ formData, setFor
 
               {/* Direct Social Media Channels */}
               <div className="p-4 bg-[#080808] rounded-xl border border-[#292929] space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#A6A6A6]">Social & Professional Channels</span>
-                  <span className="text-[10px] text-[#D15301] font-medium">Direct Profiles</span>
-                </div>
                 <div className="grid grid-cols-2 gap-2.5">
                   <a
                     href={CONSULTANT_INFO.linkedin}
@@ -562,33 +558,16 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ formData, setFor
                     </div>
                   </div>
 
-                  {/* Service Required */}
-                  <div>
-                    <label htmlFor="form-service" className="block text-xs font-bold uppercase tracking-wider text-[#F5F2ED] mb-1.5">
-                      Primary Service Required
-                    </label>
-                    <select
-                      id="form-service"
-                      name="service"
-                      value={formData.service}
-                      onChange={handleChange}
-                      className="w-full px-3.5 py-2.5 bg-[#080808] border border-[#292929] rounded-lg text-base sm:text-sm text-[#F5F2ED] focus:outline-none focus:ring-2 focus:ring-[#D15301] focus:border-[#D15301] transition-all min-h-[44px]"
-                    >
-                      <option value="General Strategic Consulting">General Strategic Consulting / Exploratory</option>
-                      {SERVICES.map((s) => (
-                        <option key={s.id} value={s.title}>
-                          {s.tag} — {s.title} ({s.subtitle})
-                        </option>
-                      ))}
-                      <option value="Integrated Business + Platform Advisory">Integrated Business + Platform Advisory</option>
-                    </select>
-                  </div>
-
                   {/* Message */}
                   <div>
-                    <label htmlFor="form-message" className="block text-xs font-bold uppercase tracking-wider text-[#F5F2ED] mb-1.5">
-                      Business Overview & Key Objectives *
-                    </label>
+                    <div className="flex items-center justify-between gap-2 mb-1.5">
+                      <label htmlFor="form-message" className="block text-xs font-bold uppercase tracking-wider text-[#F5F2ED]">
+                        Business Overview &amp; Key Objectives *
+                      </label>
+                      <span className="text-[11px] font-mono tabular-nums text-[#A6A6A6]/75">
+                        {formData.message.length} / 4000
+                      </span>
+                    </div>
                     <textarea
                       id="form-message"
                       name="message"
@@ -680,7 +659,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ formData, setFor
                         Direct Destination: <span className="font-mono text-[#F5F2ED]">email@aniketdubey.com</span>
                       </span>
                       <a
-                        href="mailto:email@aniketdubey.com?subject=Direct%20Consultation%20Enquiry%20-%20Dubey%20Conglomerate"
+                        href="mailto:email@aniketdubey.com?subject=Direct%20Consultation%20Enquiry%20-%20Aniket%20Dubey%20Advisory"
                         className="text-[#D15301] hover:text-[#B94700] font-semibold inline-flex items-center gap-1 transition-colors"
                       >
                         <Mail className="w-3 h-3" />

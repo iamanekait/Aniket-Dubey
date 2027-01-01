@@ -59,7 +59,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ formData, setFormData 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
           <div className="max-w-3xl mx-auto text-center">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#D15301]/10 border border-[#D15301]/30 text-[#D15301] text-xs font-bold uppercase tracking-wider mb-4 backdrop-blur-md">
-              Every Great Business Journey Starts With a Conversation.
+              Every Great Business Journey Starts With a Conversation
             </div>
             <h1 className="text-3xl sm:text-5xl font-extrabold text-[#F5F2ED] tracking-tight leading-tight mb-4 drop-shadow-md">
               Let's Discuss Your Business Growth.
@@ -86,7 +86,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ formData, setFormData 
               Common Consulting Inquiries
             </h2>
             <p className="text-sm sm:text-base text-[#A6A6A6] leading-relaxed">
-              Clear answers on how initial discovery sessions, advisory engagements, and managed IT consultations work.
+              Clear answers on how discovery calls, advisory engagements, and remote consultations work.
             </p>
           </div>
 

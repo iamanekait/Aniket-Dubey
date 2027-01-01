@@ -5,22 +5,10 @@ import { CONSULTANT_INFO } from '../data';
 import {
   BASE_URL,
   LOGO_URL,
-  getServiceDetailSchema,
-  getCaseStudyDetailSchema,
   getContactFAQSchema,
-  createServiceSEOProps,
-  createCaseStudySEOProps,
-  injectDynamicSEOData,
 } from '../utils/seoSchemas';
 
-export {
-  getServiceDetailSchema,
-  getCaseStudyDetailSchema,
-  getContactFAQSchema,
-  createServiceSEOProps,
-  createCaseStudySEOProps,
-  injectDynamicSEOData,
-};
+export { getContactFAQSchema };
 
 export interface BreadcrumbItem {
   name: string;
@@ -108,8 +96,8 @@ export const SEO: React.FC<SEOProps> = ({
   ogType = 'website',
   ogImage = LOGO_URL,
   ogImageAlt = 'Aniket Dubey - Business Advisory Partner Logo',
-  ogImageWidth = 1200,
-  ogImageHeight = 630,
+  ogImageWidth = 4000,
+  ogImageHeight = 4000,
   twitterCard = 'summary_large_image',
   author = CONSULTANT_INFO.name,
   noindex = false,

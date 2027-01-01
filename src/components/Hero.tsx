@@ -79,6 +79,11 @@ export const Hero: React.FC<HeroProps> = ({ onGetInTouch }) => {
               <span>Explore My Capabilities</span>
             </Link>
           </div>
+
+          {/* Quiet Trust & Markets Line */}
+          <p className="mt-7 text-xs sm:text-[13px] font-medium text-[#A6A6A6] tracking-wide">
+            10+ Years Experience<span className="mx-2.5 text-[#D15301]">•</span>Direct Principal Advisory<span className="mx-2.5 text-[#D15301]">•</span>US, Canada &amp; India
+          </p>
         </div>
       </div>
     </section>
