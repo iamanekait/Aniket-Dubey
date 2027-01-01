@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 
-export const USER_LOGO_URL =
-  'https://xd92d5z735f07l9p.public.blob.vercel-storage.com/Create_logo_for_business_consultant_2K_20260914094451.jpeg';
-
-export const LOCAL_LOGO_URL = '/logo-original.jpeg';
+export const HEADER_LOGO_URL =
+  'https://xd92d5z735f07l9p.public.blob.vercel-storage.com/AD%20Logo%20SVG.svg';
+export const USER_LOGO_URL = '/AD-logo-social.png';
+export const LOCAL_LOGO_URL = '/AD-logo-dark-header.png';
 
 interface BrandLogoProps {
   className?: string;
@@ -13,33 +13,28 @@ interface BrandLogoProps {
 }
 
 export const BrandMark: React.FC<{ size?: number; className?: string }> = ({
-  size = 40,
+  size = 48,
   className = '',
 }) => {
   const [useFallback, setUseFallback] = useState(false);
 
   if (!useFallback) {
     return (
-      <div
-        style={{ width: size, height: size }}
-        className={`relative shrink-0 rounded-xl overflow-hidden bg-white p-0.5 border border-[#D15301]/30 shadow-sm shadow-[#D15301]/10 flex items-center justify-center ${className}`}
-      >
-        <img
-          src={USER_LOGO_URL}
-          alt="Aniket Dubey Logo"
-          referrerPolicy="no-referrer"
-          onError={(e) => {
-            // Try local copy first
-            const target = e.currentTarget;
-            if (target.src !== window.location.origin + LOCAL_LOGO_URL) {
-              target.src = LOCAL_LOGO_URL;
-            } else {
-              setUseFallback(true);
-            }
-          }}
-          className="w-full h-full object-contain rounded-lg"
-        />
-      </div>
+      <img
+        src={HEADER_LOGO_URL}
+        alt="Aniket Dubey Logo"
+        referrerPolicy="no-referrer"
+        style={{ height: size, width: 'auto' }}
+        onError={(e) => {
+          const target = e.currentTarget;
+          if (target.src !== window.location.origin + LOCAL_LOGO_URL) {
+            target.src = LOCAL_LOGO_URL;
+          } else {
+            setUseFallback(true);
+          }
+        }}
+        className={`shrink-0 object-contain bg-transparent ${className}`}
+      />
     );
   }
 

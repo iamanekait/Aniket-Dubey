@@ -16,7 +16,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenCookiePreferences }) => {
           {/* Brand & Overview */}
           <div className="space-y-4">
             <Link to="/" className="flex items-center gap-3 group">
-              <BrandMark size={40} className="group-hover:scale-105 transition-transform" />
+              <BrandMark size={48} className="group-hover:scale-105 transition-transform shrink-0" />
               <div>
                 <span className="text-base font-bold text-[#F5F2ED] tracking-tight block group-hover:text-[#D15301] transition-colors">
                   {CONSULTANT_INFO.name}

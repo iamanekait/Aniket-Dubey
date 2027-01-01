@@ -71,7 +71,7 @@ export const Navbar: React.FC<NavbarProps> = () => {
               onClick={() => setMobileMenuOpen(false)}
               className="group flex items-center gap-2.5 sm:gap-3 focus:outline-none focus:ring-2 focus:ring-[#D15301] rounded-lg p-1 min-w-0"
             >
-              <BrandMark size={36} className="sm:w-10 sm:h-10 group-hover:scale-105 transition-transform shrink-0" />
+              <BrandMark size={48} className="group-hover:scale-105 transition-transform shrink-0" />
               <div className="flex flex-col min-w-0">
                 <span className="text-base sm:text-lg font-bold text-[#F5F2ED] tracking-tight leading-none group-hover:text-[#D15301] transition-colors truncate">
                   Aniket Dubey
